@@ -22,8 +22,8 @@ import {
   saveResult,
   setProgress,
   updateDeck,
-  WEAK_DECK,
-  TEST_DECK,
+  weakDeck,
+  testDeck,
   missesSince,
   type CompletionResult,
   type Progress,
@@ -127,11 +127,15 @@ export function completeDeck(deck: string, title: string = deck): CompletionResu
   return result;
 }
 
+/** 단어장 이름을 붙인 제목 (기본 단어장은 그대로): "노랭이 Day 3" */
+export const withBookTag = (vocab: Vocab, title: string) => (vocab.book.tag ? `${vocab.book.tag} ${title}` : title);
+
 export function deckTitle(vocab: Vocab, deck: string): string {
-  if (deck === WEAK_DECK) return '자주 틀리는 단어';
-  if (deck === TEST_DECK) return getProgress().decks[TEST_DECK]?.label ?? '테스트';
+  if (deck === weakDeck()) return withBookTag(vocab, '자주 틀리는 단어');
+  if (deck === testDeck()) return getProgress().decks[testDeck()]?.label ?? withBookTag(vocab, '테스트');
   const id = deckChapterId(deck);
-  return (id !== null && vocab.chapterById.get(id)?.title) || deck;
+  const title = id !== null ? vocab.chapterById.get(id)?.title : undefined;
+  return title ? withBookTag(vocab, title) : deck;
 }
 
 /** 자주 틀리는 단어 (많이 틀린 순) */
@@ -166,10 +170,10 @@ export function startTest(vocab: Vocab, chapterIds: number[], limit = 0, mode: M
   let ids = chapterIds.flatMap((c) => vocab.wordIdsByChapter.get(c) ?? []);
   if (limit > 0 && ids.length > limit) ids = shuffleArray(ids).slice(0, limit);
   const once = mode === 'test';
-  return startDeck(TEST_DECK, ids, { once, label: `${once ? '테스트' : '회독'} · ${formatDays(chapterIds)}` });
+  return startDeck(testDeck(), ids, { once, label: withBookTag(vocab, `${once ? '테스트' : '회독'} · ${formatDays(chapterIds)}`) });
 }
 
 /** 회독 라벨을 같은 범위 테스트 라벨로: "회독 · Day 1–3" → "테스트 · Day 1–3" */
 export function toTestLabel(label: string): string {
-  return label.replace(/^회독 · /, '테스트 · ').replace(/ · 오답 회독$/, ' · 오답');
+  return label.replace(/(^|\s)회독 · /, '$1테스트 · ').replace(/ · 오답 회독$/, ' · 오답');
 }

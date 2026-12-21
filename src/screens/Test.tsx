@@ -5,7 +5,7 @@ import { IconBack } from '../components/Icons';
 import { remainingCount } from '../core/session';
 import type { Vocab } from '../data/vocab';
 import { navigate } from '../lib/router';
-import { chapterDeck, safeGet, safeSet, TEST_DECK } from '../storage/progress';
+import { chapterDeck, safeGet, safeSet, testDeck } from '../storage/progress';
 
 const LIMITS = [0, 30, 50, 100] as const; // 0 = 전체
 const MODE_KEY = 'hoedok:ui:multiMode';
@@ -16,7 +16,7 @@ const MODES: { mode: MultiMode; label: string }[] = [
 
 export function Test({ vocab }: { vocab: Vocab }) {
   const progress = useProgress();
-  const session = progress.decks[TEST_DECK]?.session;
+  const session = progress.decks[testDeck()]?.session;
   const [selected, setSelected] = useState<number[]>([]);
   const [limit, setLimit] = useState<number>(0);
   const [mode, setModeState] = useState<MultiMode>(() => (safeGet(MODE_KEY) === 'read' ? 'read' : 'test'));
@@ -46,7 +46,7 @@ export function Test({ vocab }: { vocab: Vocab }) {
     if (questions === 0) return;
     if (session && !window.confirm(`진행 중인 ${session.once ? '테스트' : '회독'}이 있어요. 새로 시작할까요?`)) return;
     startTest(vocab, selected, limit, mode);
-    navigate(`/study/${TEST_DECK}`);
+    navigate(`/study/${testDeck()}`);
   };
 
   return (
@@ -60,9 +60,9 @@ export function Test({ vocab }: { vocab: Vocab }) {
       </header>
 
       {session && (
-        <button className="continue" onClick={() => navigate(`/study/${TEST_DECK}`)}>
+        <button className="continue" onClick={() => navigate(`/study/${testDeck()}`)}>
           <span className="continue-kicker">진행 중인 {session.once ? '테스트' : '회독'}</span>
-          <span className="continue-title">{progress.decks[TEST_DECK]?.label ?? '테스트'}</span>
+          <span className="continue-title">{progress.decks[testDeck()]?.label ?? '테스트'}</span>
           <span className="continue-sub">
             {session.once ? `남은 문제 ${remainingCount(session)}개` : `${session.round}바퀴째 · 남은 단어 ${remainingCount(session)}개`}
           </span>

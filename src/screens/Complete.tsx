@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { deckTitle, startDeck, toTestLabel } from '../app/actions';
 import type { Vocab } from '../data/vocab';
 import { navigate } from '../lib/router';
-import { chapterDeck, deckChapterId, getProgress, loadResult, TEST_DECK } from '../storage/progress';
+import { chapterDeck, deckChapterId, getProgress, loadResult, testDeck } from '../storage/progress';
 
 function formatDuration(ms: number) {
   const sec = Math.round(ms / 1000);
@@ -34,13 +34,13 @@ export function Complete({ vocab, deck }: { vocab: Vocab; deck: string }) {
 
   if (result.once) {
     // 테스트 결과
-    const label = getProgress().decks[TEST_DECK]?.label ?? deckTitle(vocab, deck);
+    const label = getProgress().decks[testDeck()]?.label ?? deckTitle(vocab, deck);
     const base = label.replace(/ · 오답( 회독)?$/, '');
     const missedIds = result.missed.map((m) => m.wordId);
     const pct = result.total ? Math.round((result.firstTryKnown / result.total) * 100) : 0;
     const go = (ids: number[], once: boolean, suffix: string) => {
-      startDeck(TEST_DECK, ids, { once, label: base + suffix });
-      navigate(`/study/${TEST_DECK}`, { replace: true });
+      startDeck(testDeck(), ids, { once, label: base + suffix });
+      navigate(`/study/${testDeck()}`, { replace: true });
     };
     return (
       <div className="screen complete">
@@ -176,13 +176,13 @@ export function Complete({ vocab, deck }: { vocab: Vocab; deck: string }) {
         <button className="btn btn-primary" onClick={again}>
           다시 회독하기
         </button>
-        {deck === TEST_DECK && (
+        {deck === testDeck() && (
           <button
             className="btn btn-secondary"
             onClick={() => {
-              const label = getProgress().decks[TEST_DECK]?.label ?? '테스트';
-              startDeck(TEST_DECK, result.wordIds, { once: true, label: toTestLabel(label) });
-              navigate(`/study/${TEST_DECK}`, { replace: true });
+              const label = getProgress().decks[testDeck()]?.label ?? '테스트';
+              startDeck(testDeck(), result.wordIds, { once: true, label: toTestLabel(label) });
+              navigate(`/study/${testDeck()}`, { replace: true });
             }}
           >
             같은 범위 테스트하기

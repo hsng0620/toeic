@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { loadVocab, type Vocab } from './data/vocab';
+import { BOOKS, bookById, loadVocab, type Vocab } from './data/vocab';
 import { useRoute } from './lib/router';
 import { setMediaMode } from './lib/speech';
 import { useProgress } from './app/useProgress';
-import { applyLayout, setProgress } from './storage/progress';
+import { applyLayout, currentLayout, deckPrefix, setCurrentBook, setProgress } from './storage/progress';
 import { Complete } from './screens/Complete';
 import { History } from './screens/History';
 import { Home } from './screens/Home';
@@ -16,28 +16,46 @@ export function App() {
   const [vocab, setVocab] = useState<Vocab | null>(null);
   const [error, setError] = useState<string | null>(null);
   const route = useRoute();
+  const progress = useProgress();
+  const { settings } = progress;
+  const book = bookById(progress.book);
 
   const load = useCallback(() => {
     setError(null);
-    loadVocab()
+    let alive = true;
+    loadVocab(book)
       .then((v) => {
-        // 화면을 그리기 전에 챕터 구성 변경을 반영 (학습 화면이 만든 세션이 지워지지 않도록)
+        if (!alive) return;
+        // 화면을 그리기 전에 단어장을 정하고 챕터 구성 변경을 반영 (학습 화면이 만든 세션이 지워지지 않도록)
+        setCurrentBook(v.book);
         setProgress((p) => applyLayout(p, v.version));
         setVocab(v);
       })
-      .catch((e: unknown) => setError(e instanceof Error ? e.message : '단어 데이터를 불러오지 못했습니다'));
-  }, []);
+      .catch((e: unknown) => alive && setError(e instanceof Error ? e.message : '단어 데이터를 불러오지 못했습니다'));
+    return () => {
+      alive = false;
+    };
+  }, [book]);
 
   useEffect(load, [load]);
 
+  // 다른 단어장의 학습 주소로 들어오면 그 단어장으로 바꾼다
+  const [page, param] = route;
+  const routeBook = (page === 'study' || page === 'done') && param ? deckPrefix(param) : null;
+  useEffect(() => {
+    if (routeBook === null || routeBook === book.prefix) return;
+    const target = BOOKS.find((b) => b.prefix === routeBook);
+    if (target) setProgress((p) => ({ ...p, book: target.id }));
+  }, [routeBook, book.prefix]);
+
   // 단어 데이터의 챕터 구성이 바뀌었으면 예전 챕터 기록을 정리
-  const { layout, settings } = useProgress();
+  const layout = vocab?.book.id === book.id ? currentLayout(progress) : undefined;
 
   // 무음 모드 발음 설정 반영
   useEffect(() => {
     setMediaMode(settings.speakInSilentMode);
   }, [settings.speakInSilentMode]);
-  const vocabVersion = vocab?.version;
+  const vocabVersion = vocab?.book.id === book.id ? vocab.version : undefined;
   useEffect(() => {
     if (vocabVersion !== undefined && layout !== vocabVersion) setProgress((p) => applyLayout(p, vocabVersion));
   }, [layout, vocabVersion]);
@@ -59,9 +77,11 @@ export function App() {
       </div>
     );
   }
-  if (!vocab || layout !== vocab.version) return <div className="screen center muted">단어 불러오는 중…</div>;
+  const routeMismatch = routeBook !== null && routeBook !== book.prefix;
+  if (!vocab || vocab.book.id !== book.id || layout !== vocab.version || routeMismatch) {
+    return <div className="screen center muted">단어 불러오는 중…</div>;
+  }
 
-  const [page, param] = route;
   switch (page) {
     case 'study':
       return param ? <Study key={param} vocab={vocab} deck={param} /> : <Home vocab={vocab} />;

@@ -16,6 +16,8 @@ export interface Word {
   collocationsKo?: string[];
   /** 토익 850 목표 기준 중요도: 3 최우선, 2 중요, 1 참고 */
   imp?: number;
+  /** 메모 (파생어, 발음 메모 등) */
+  note?: string;
   source: string;
   level: number;
   chapter: number;
@@ -43,7 +45,26 @@ export interface VocabData {
   words: Word[];
 }
 
+/** 단어장 */
+export interface BookInfo {
+  id: string;
+  name: string;
+  /** 기록 제목 앞에 붙이는 짧은 이름 (기본 단어장은 빈 값) */
+  tag: string;
+  file: string;
+  /** 학습 기록 키 앞에 붙는 값. 기본 단어장은 빈 값 (예전 기록과 호환) */
+  prefix: string;
+}
+
+export const BOOKS: BookInfo[] = [
+  { id: 'main', name: '기본 단어장', tag: '', file: 'toeic_vocab_chapters.json', prefix: '' },
+  { id: 'yb', name: '노랭이', tag: '노랭이', file: 'yellow_vocab_chapters.json', prefix: 'yb:' },
+];
+
+export const bookById = (id: string | undefined): BookInfo => BOOKS.find((b) => b.id === id) ?? BOOKS[0];
+
 export interface Vocab extends VocabData {
+  book: BookInfo;
   wordById: Map<number, Word>;
   chapterById: Map<number, Chapter>;
   /** 챕터 id → 단어 id 목록 (데이터 순서) */
@@ -67,7 +88,7 @@ export const IMPORTANCE_LABEL: Record<number, string> = { 3: '최우선', 2: '�
 /** 중요도를 별로 표시 (★★★) */
 export const importanceStars = (imp?: number) => (imp ? '★'.repeat(imp) : '');
 
-export function buildVocab(data: VocabData): Vocab {
+export function buildVocab(data: VocabData, book: BookInfo = BOOKS[0]): Vocab {
   const wordById = new Map<number, Word>();
   const wordIdsByChapter = new Map<number, number[]>();
   for (const w of data.words) {
@@ -81,6 +102,7 @@ export function buildVocab(data: VocabData): Vocab {
   for (const c of chapters) c.count = wordIdsByChapter.get(c.id)?.length ?? 0;
   return {
     ...data,
+    book,
     chapters,
     wordById,
     chapterById: new Map(chapters.map((c) => [c.id, c])),
@@ -88,10 +110,21 @@ export function buildVocab(data: VocabData): Vocab {
   };
 }
 
-export async function loadVocab(): Promise<Vocab> {
-  const res = await fetch(`${import.meta.env.BASE_URL}data/toeic_vocab_chapters.json`);
-  if (!res.ok) throw new Error(`단어 데이터를 불러오지 못했습니다 (${res.status})`);
-  const data = (await res.json()) as VocabData;
-  if (!Array.isArray(data.words) || !Array.isArray(data.chapters)) throw new Error('단어 데이터 형식이 올바르지 않습니다');
-  return buildVocab(data);
+const cache = new Map<string, Promise<Vocab>>();
+
+export function loadVocab(book: BookInfo = BOOKS[0]): Promise<Vocab> {
+  let p = cache.get(book.id);
+  if (!p) {
+    p = (async () => {
+      const res = await fetch(`${import.meta.env.BASE_URL}data/${book.file}`);
+      if (!res.ok) throw new Error(`단어 데이터를 불러오지 못했습니다 (${res.status})`);
+      const data = (await res.json()) as VocabData;
+      if (!Array.isArray(data.words) || !Array.isArray(data.chapters)) throw new Error('단어 데이터 형식이 올바르지 않습니다');
+      return buildVocab(data, book);
+    })();
+    // 실패하면 다시 시도할 수 있게 캐시에서 뺀다
+    p.catch(() => cache.delete(book.id));
+    cache.set(book.id, p);
+  }
+  return p;
 }

@@ -2,15 +2,25 @@ import { useMemo, useState } from 'react';
 import { useProgress } from '../app/useProgress';
 import { IconCalendar, IconChevron, IconFlame, IconSettings } from '../components/Icons';
 import { remainingCount } from '../core/session';
-import type { Chapter, Vocab } from '../data/vocab';
+import { BOOKS, type Chapter, type Vocab } from '../data/vocab';
 import { navigate } from '../lib/router';
-import { chapterDeck, deckChapterId, safeGet, safeSet, TEST_DECK, WEAK_DECK, type Progress } from '../storage/progress';
+import {
+  chapterDeck,
+  currentLastDeck,
+  deckChapterId,
+  safeGet,
+  safeSet,
+  setProgress,
+  testDeck,
+  weakDeck,
+  type Progress,
+} from '../storage/progress';
 
-const OPEN_KEY = 'hoedok:ui:openLevels';
+const openKey = (vocab: Vocab) => `hoedok:ui:openLevels${vocab.book.prefix ? `:${vocab.book.id}` : ''}`;
 
-function loadOpenLevels(): number[] | null {
+function loadOpenLevels(vocab: Vocab): number[] | null {
   try {
-    const v = JSON.parse(safeGet(OPEN_KEY) ?? 'null');
+    const v = JSON.parse(safeGet(openKey(vocab)) ?? 'null');
     return Array.isArray(v) ? v.filter((x) => typeof x === 'number') : null;
   } catch {
     return null;
@@ -19,14 +29,14 @@ function loadOpenLevels(): number[] | null {
 
 /** "이어서 학습" 대상: 진행 중이면 그 덱, 마지막 챕터를 끝냈으면 다음 챕터 */
 function continueTarget(vocab: Vocab, p: Progress): { deck: string; label: string; sub: string } {
-  let last = p.lastDeck;
+  let last = currentLastDeck(p);
   if (last) {
     const rec = p.decks[last];
     if (rec?.session) {
       const title =
-        last === WEAK_DECK
+        last === weakDeck()
           ? '자주 틀리는 단어'
-          : last === TEST_DECK
+          : last === testDeck()
             ? rec.label ?? '테스트'
             : vocab.chapterById.get(deckChapterId(last) ?? -1)?.title;
       if (title) {
@@ -96,15 +106,15 @@ export function Home({ vocab }: { vocab: Vocab }) {
   );
 
   const [open, setOpen] = useState<number[]>(() => {
-    const saved = loadOpenLevels();
+    const saved = loadOpenLevels(vocab);
     if (saved) return saved;
-    const lastCh = vocab.chapterById.get(deckChapterId(progress.lastDeck ?? '') ?? -1);
+    const lastCh = vocab.chapterById.get(deckChapterId(currentLastDeck(progress) ?? '') ?? -1);
     return [lastCh?.level ?? levels[0]?.level ?? 1];
   });
   const toggle = (level: number) => {
     const next = open.includes(level) ? open.filter((l) => l !== level) : [...open, level];
     setOpen(next);
-    safeSet(OPEN_KEY, JSON.stringify(next));
+    safeSet(openKey(vocab), JSON.stringify(next));
   };
 
   const isDone = (c: Chapter) => (progress.decks[chapterDeck(c.id)]?.readCount ?? 0) > 0;
@@ -118,6 +128,14 @@ export function Home({ vocab }: { vocab: Vocab }) {
   finish.setDate(finish.getDate() + Math.max(0, coreLeft - 1));
   const totalReads = vocab.chapters.reduce((sum, c) => sum + (progress.decks[chapterDeck(c.id)]?.readCount ?? 0), 0);
   const total = vocab.chapters.length;
+  // 레벨이 모두 핵심이면 (노랭이처럼) "진도"로만 표시
+  const allCore = coreChapters.length === total;
+  const coreNames = vocab.levels.filter((lv) => lv.core).map((lv) => lv.level);
+  const coreLabel = allCore ? '진도' : `핵심 진도 (Lv.${coreNames[0]}~${coreNames[coreNames.length - 1]})`;
+  const switchBook = (id: string) => {
+    if (id === vocab.book.id) return;
+    setProgress((p) => ({ ...p, book: id }));
+  };
 
   return (
     <div className="screen home">
@@ -135,6 +153,20 @@ export function Home({ vocab }: { vocab: Vocab }) {
           </button>
         </div>
       </header>
+
+      <div className="segmented book-switch" role="tablist" aria-label="단어장">
+        {BOOKS.map((b) => (
+          <button
+            key={b.id}
+            role="tab"
+            aria-selected={b.id === vocab.book.id}
+            className={b.id === vocab.book.id ? 'on' : ''}
+            onClick={() => switchBook(b.id)}
+          >
+            {b.name}
+          </button>
+        ))}
+      </div>
 
       <button className="continue" onClick={() => navigate(`/study/${target.deck}`)}>
         <span className="continue-kicker">이어서 학습</span>
@@ -157,7 +189,7 @@ export function Home({ vocab }: { vocab: Vocab }) {
         {coreChapters.length > 0 && (
           <>
             <div className="overall-row">
-              <span>핵심 진도 (Lv.1~3)</span>
+              <span>{coreLabel}</span>
               <span>
                 <b>{coreDone}</b> / {coreChapters.length}일
               </span>
@@ -167,8 +199,10 @@ export function Home({ vocab }: { vocab: Vocab }) {
             </div>
             <p className="plan-note">
               {coreLeft > 0
-                ? `하루 1챕터씩 하면 ${finish.getMonth() + 1}월 ${finish.getDate()}일에 핵심 완료 (남은 ${coreLeft}일)`
-                : '핵심 레벨 완료! 보충 레벨과 자주 틀리는 단어로 복습하세요'}
+                ? `하루 1 Day씩 하면 ${finish.getMonth() + 1}월 ${finish.getDate()}일에 ${allCore ? '' : '핵심 '}완료 (남은 ${coreLeft}일)`
+                : allCore
+                  ? '전체 완료! 여러 Day 회독·테스트와 자주 틀리는 단어로 복습하세요'
+                  : '핵심 레벨 완료! 보충 레벨과 자주 틀리는 단어로 복습하세요'}
             </p>
           </>
         )}

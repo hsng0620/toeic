@@ -79,3 +79,43 @@ describe('progress', () => {
     expect(importJson(exportJson(p))!.words[7].missDays).toEqual({ '2026-11-16': 1 });
   });
 });
+
+describe('단어장별 기록', () => {
+  it('단어장마다 덱 키가 따로이고, 챕터 구성 변경은 그 단어장 기록만 지운다', async () => {
+    const m = await import('./progress');
+    try {
+      let p = m.emptyProgress();
+      m.setCurrentBook({ id: 'main', prefix: '' });
+      p = m.applyLayout(p, 3);
+      p = m.updateDeck(p, m.chapterDeck(1), (d) => ({ ...d, readCount: 2, lastStudiedAt: 10 }));
+      p = { ...p, lastDeck: m.chapterDeck(1) };
+
+      m.setCurrentBook({ id: 'yb', prefix: 'yb:' });
+      expect(m.chapterDeck(1)).toBe('yb:ch-1');
+      expect(m.testDeck()).toBe('yb:test');
+      expect(m.deckChapterId('ch-1')).toBeNull();
+      expect(m.deckChapterId('yb:ch-4')).toBe(4);
+      // 노랭이를 처음 열면 노랭이 구성만 기록하고 기본 단어장 기록은 그대로
+      p = m.applyLayout(p, 1);
+      expect(p.decks['ch-1'].readCount).toBe(2);
+      expect(p.layout).toBe(3);
+      expect(p.layouts).toEqual({ yb: 1 });
+      // 마지막 학습이 다른 단어장이면 이 단어장에서 가장 최근 덱
+      expect(m.currentLastDeck(p)).toBeUndefined();
+      p = m.updateDeck(p, 'yb:ch-2', (d) => ({ ...d, readCount: 1, lastStudiedAt: 5 }));
+      expect(m.currentLastDeck(p)).toBe('yb:ch-2');
+      // 노랭이 구성이 바뀌면 노랭이 챕터 기록만 지운다
+      p = m.applyLayout(p, 2);
+      expect(p.decks['yb:ch-2']).toBeUndefined();
+      expect(p.decks['ch-1'].readCount).toBe(2);
+      expect(p.lastDeck).toBe('ch-1');
+      // 내보내기/불러오기에 단어장 정보 포함
+      p = { ...p, book: 'yb' };
+      const back = m.importJson(m.exportJson(p))!;
+      expect(back.book).toBe('yb');
+      expect(back.layouts).toEqual({ yb: 2 });
+    } finally {
+      m.setCurrentBook({ id: 'main', prefix: '' });
+    }
+  });
+});

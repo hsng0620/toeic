@@ -5,7 +5,7 @@ import { IconBack } from '../components/Icons';
 import { remainingCount } from '../core/session';
 import type { Vocab } from '../data/vocab';
 import { navigate } from '../lib/router';
-import { setProgress, todayString, WEAK_DECK } from '../storage/progress';
+import { setProgress, todayString, weakDeck } from '../storage/progress';
 
 const SIZES = [20, 30, 50, 0] as const; // 0 = 전체
 
@@ -17,7 +17,7 @@ export function Weak({ vocab }: { vocab: Vocab }) {
   const setSince = (v: string) => setProgress((p) => ({ ...p, settings: { ...p.settings, weakSince: v } }));
   const [size, setSize] = useState<number>(30);
   const [minMiss, setMinMiss] = useState(1);
-  const session = progress.decks[WEAK_DECK]?.session;
+  const session = progress.decks[weakDeck()]?.session;
 
   const pool = weak.filter((w) => w.miss >= minMiss);
   const picked = size === 0 ? pool : pool.slice(0, size);
@@ -26,10 +26,10 @@ export function Weak({ vocab }: { vocab: Vocab }) {
     if (picked.length === 0) return;
     if (session && !window.confirm('진행 중인 학습이 있어요. 새로 시작할까요?')) return;
     startDeck(
-      WEAK_DECK,
+      weakDeck(),
       picked.map((w) => w.wordId),
     );
-    navigate(`/study/${WEAK_DECK}`);
+    navigate(`/study/${weakDeck()}`);
   };
 
   return (
@@ -50,7 +50,7 @@ export function Weak({ vocab }: { vocab: Vocab }) {
       ) : (
         <>
           {session && (
-            <button className="continue" onClick={() => navigate(`/study/${WEAK_DECK}`)}>
+            <button className="continue" onClick={() => navigate(`/study/${weakDeck()}`)}>
               <span className="continue-kicker">진행 중</span>
               <span className="continue-title">이어서 학습하기</span>
               <span className="continue-sub">

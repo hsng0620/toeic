@@ -15,7 +15,7 @@ import { canUndo, currentWordId, isComplete, knownCount, remainingCount, type An
 import { IMPORTANCE_LABEL, importanceStars, posLabel, type Vocab } from '../data/vocab';
 import { navigate } from '../lib/router';
 import { speak, speechSupported } from '../lib/speech';
-import { deckChapterId, WEAK_DECK } from '../storage/progress';
+import { deckChapterId, weakDeck } from '../storage/progress';
 
 type Phase = { kind: 'question' } | { kind: 'known'; wordId: number } | { kind: 'unknown'; wordId: number };
 
@@ -61,7 +61,7 @@ export function Study({ vocab, deck }: { vocab: Vocab; deck: string }) {
     if (!s) {
       const ch = deckChapterId(deck);
       if (ch !== null && vocab.chapterById.has(ch)) startChapter(vocab, ch);
-      else navigate(deck === WEAK_DECK ? '/weak' : '/', { replace: true });
+      else navigate(deck === weakDeck() ? '/weak' : '/', { replace: true });
     } else if (isComplete(s)) {
       finish();
     } else {

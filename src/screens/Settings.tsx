@@ -169,7 +169,7 @@ export function Settings({ vocab }: { vocab: Vocab }) {
       <h2 className="section-title">초기화</h2>
       <section className="panel">
         <div className="field">
-          <span className="field-label">챕터별 초기화</span>
+          <span className="field-label">챕터별 초기화 ({vocab.book.name})</span>
           <div className="btn-row">
             <select value={resetChapter} onChange={(e) => setResetChapter(Number(e.target.value))}>
               {vocab.chapters.map((c) => (
@@ -189,7 +189,7 @@ export function Settings({ vocab }: { vocab: Vocab }) {
       </section>
 
       <p className="muted center-text small">
-        단어 {vocab.words.length.toLocaleString()}개 · {vocab.chapters.length}챕터
+        {vocab.book.name}: 단어 {vocab.words.length.toLocaleString()}개 · {vocab.chapters.length}챕터
       </p>
 
       {message && <div className="toast">{message}</div>}

@@ -60,12 +60,16 @@ export const MAX_HISTORY = 3000;
 
 export interface Progress {
   version: 1;
-  /** 키: "ch-12" (챕터), "weak" (자주 틀리는 단어) */
+  /** 키: "ch-12" (챕터), "weak" (자주 틀리는 단어), "test". 기본 단어장이 아니면 앞에 "yb:" 같은 단어장 표시 */
   decks: Record<string, DeckRecord>;
   words: Record<string, WordStat>;
   lastDeck?: string;
-  /** 챕터 구성(단어 데이터 version). 구성이 바뀌면 챕터 기록을 초기화한다 */
+  /** 챕터 구성(기본 단어장 데이터 version). 구성이 바뀌면 챕터 기록을 초기화한다 */
   layout?: number;
+  /** 다른 단어장의 챕터 구성 (단어장 id → version) */
+  layouts?: Record<string, number>;
+  /** 지금 보고 있는 단어장 id (없으면 기본 단어장) */
+  book?: string;
   /** 날짜(YYYY-MM-DD)별 학습량 */
   daily: Record<string, DayStat>;
   /** 회독 완료 기록 (오래된 순) */
@@ -104,13 +108,43 @@ export const emptyProgress = (): Progress => ({
   settings: { ...DEFAULT_SETTINGS },
 });
 
-export const chapterDeck = (chapterId: number) => `ch-${chapterId}`;
-export const WEAK_DECK = 'weak';
-export const TEST_DECK = 'test';
+// ---------- 덱 키 (지금 단어장 기준) ----------
+// 화면은 한 번에 한 단어장만 다루므로, 단어장을 불러올 때 정한 접두어로 덱 키를 만든다.
+
+let book = { id: 'main', prefix: '' };
+
+/** 지금 단어장 지정 (단어 데이터를 불러온 뒤, 화면을 그리기 전에 호출) */
+export function setCurrentBook(b: { id: string; prefix: string }) {
+  book = { id: b.id, prefix: b.prefix };
+}
+
+export const chapterDeck = (chapterId: number) => `${book.prefix}ch-${chapterId}`;
+export const weakDeck = () => `${book.prefix}weak`;
+export const testDeck = () => `${book.prefix}test`;
+
+/** 덱 키의 단어장 접두어 ("yb:ch-3" → "yb:", "ch-3" → "") */
+export const deckPrefix = (deck: string) => /^[a-z]+:/.exec(deck)?.[0] ?? '';
+
+/** 지금 단어장의 덱인지 */
+export const isCurrentBookDeck = (deck: string) => deckPrefix(deck) === book.prefix;
+
+/** 지금 단어장의 챕터 덱이면 챕터 번호 */
 export const deckChapterId = (deck: string): number | null => {
-  const m = /^ch-(\d+)$/.exec(deck);
+  if (!isCurrentBookDeck(deck)) return null;
+  const m = /^ch-(\d+)$/.exec(deck.slice(book.prefix.length));
   return m ? Number(m[1]) : null;
 };
+
+/** 지금 단어장의 마지막 학습 덱 (다른 단어장을 마지막에 했으면 이 단어장에서 가장 최근 덱) */
+export function currentLastDeck(p: Progress): string | undefined {
+  if (p.lastDeck && isCurrentBookDeck(p.lastDeck)) return p.lastDeck;
+  return Object.entries(p.decks)
+    .filter(([deck, d]) => isCurrentBookDeck(deck) && d.lastStudiedAt)
+    .sort((a, b) => (b[1].lastStudiedAt ?? 0) - (a[1].lastStudiedAt ?? 0))[0]?.[0];
+}
+
+/** 지금 단어장의 챕터 구성 version */
+export const currentLayout = (p: Progress) => (book.id === 'main' ? p.layout : p.layouts?.[book.id]);
 
 export function todayString(d = new Date()): string {
   const p = (n: number) => String(n).padStart(2, '0');
@@ -198,6 +232,14 @@ export function parseProgress(raw: unknown): Progress | null {
     words,
     lastDeck: typeof o.lastDeck === 'string' ? o.lastDeck : undefined,
     layout: typeof o.layout === 'number' ? o.layout : undefined,
+    ...(o.layouts && typeof o.layouts === 'object'
+      ? {
+          layouts: Object.fromEntries(
+            Object.entries(o.layouts as Record<string, unknown>).filter(([, v]) => typeof v === 'number') as [string, number][],
+          ),
+        }
+      : {}),
+    ...(typeof o.book === 'string' ? { book: o.book } : {}),
     daily,
     history: history.slice(-MAX_HISTORY),
     settings,
@@ -222,13 +264,15 @@ export function logCompletion(p: Progress, entry: HistoryEntry): Progress {
  * 단어별 기록(틀린 횟수)과 자주 틀리는 단어 학습, 설정은 그대로 둔다.
  */
 export function applyLayout(p: Progress, layout: number): Progress {
-  if (p.layout === layout) return p;
+  if (currentLayout(p) === layout) return p;
+  // 지금 단어장의 챕터 기록만 지운다 (다른 단어장 기록은 그대로)
   const decks: Record<string, DeckRecord> = {};
   for (const [key, rec] of Object.entries(p.decks)) {
     if (deckChapterId(key) === null) decks[key] = rec;
   }
   const lastDeck = p.lastDeck && deckChapterId(p.lastDeck) === null ? p.lastDeck : undefined;
-  return { ...p, decks, lastDeck, layout };
+  const next = { ...p, decks, lastDeck };
+  return book.id === 'main' ? { ...next, layout } : { ...next, layouts: { ...p.layouts, [book.id]: layout } };
 }
 
 // ---------- localStorage (실패해도 앱은 동작) ----------

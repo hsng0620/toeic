@@ -36,6 +36,12 @@ export function WordDetail({ word }: { word: Word }) {
           중요도 <span className="imp-stars">{importanceStars(word.imp)}</span> {IMPORTANCE_LABEL[word.imp]}
         </p>
       )}
+      {word.note && (
+        <section className="detail-row">
+          <h4>메모</h4>
+          <p className="detail-note">{word.note}</p>
+        </section>
+      )}
       {word.synonyms.length > 0 && (
         <section className="detail-row">
           <h4>유의어</h4>
