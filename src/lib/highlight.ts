@@ -192,3 +192,112 @@ export function splitHighlight(sentence: string, word: string): Segment[] {
   if (end < sentence.length) out.push({ text: sentence.slice(end), hit: false });
   return out;
 }
+
+// ---------- 예문 속 콜로케이션 ----------
+
+const ARTICLES = new Set(['a', 'an', 'the']);
+/** 자리 표시 단어: 아무 단어(들)나 올 수 있다 */
+const PLACEHOLDERS = new Set(['sb', 'sth', 'somebody', 'something', 'someone', "one's", 'oneself']);
+
+const PREPOSITIONS = new Set(['with', 'to', 'for', 'on', 'in', 'of', 'from', 'about', 'at', 'by', 'into', 'over', 'out', 'up']);
+
+/** 콜로케이션 단어 목록 (괄호·대체어 제거) */
+function collocTokens(colloc: string): string[] {
+  return colloc
+    .replace(/\(.*?\)/g, ' ')
+    .replace(/\/\S+/g, ' ') // fill out/in → fill out
+    .replace(/~/g, ' ~ ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+/** 콜로케이션을 예문에서 찾는 정규식. 활용형, 관사 차이, 사이에 낀 단어(최대 2개)를 허용 */
+export function collocationRegex(colloc: string): RegExp | null {
+  return tokensRegex(collocTokens(colloc));
+}
+
+function tokensRegex(raw: string[]): RegExp | null {
+  const parts: string[] = [];
+  for (const tok of raw) {
+    const t = tok.toLowerCase();
+    // 대문자 A, B는 "attribute A to B" 같은 자리 표시 (소문자 a는 관사)
+    if (tok === '~' || tok === 'A' || tok === 'B' || PLACEHOLDERS.has(t)) {
+      parts.push('');
+      continue;
+    }
+    // 관사는 예문에서 빠지거나 바뀔 수 있으므로 단어 사이 간격으로 처리
+    if (ARTICLES.has(t)) continue;
+    parts.push(`(?:${tokenPattern(t)})`);
+  }
+  // 자리 표시는 앞뒤 단어 사이 간격을 넓히는 것으로 처리
+  const words = parts.filter((p) => p !== '');
+  if (words.length < 2) return null; // 한 단어짜리는 표제어 강조로 충분
+  let body = '';
+  let gapWords = 2;
+  for (const p of parts) {
+    if (p === '') {
+      if (body) gapWords = 4;
+      continue;
+    }
+    body += body ? `\\s+(?:[A-Za-z'-]+\\s+){0,${gapWords}}?${p}` : p;
+    gapWords = 2;
+  }
+  return new RegExp(`(?<![A-Za-zÀ-ÿ])${body}(?![A-Za-zÀ-ÿ])`, 'i');
+}
+
+export interface ExampleSegment {
+  text: string;
+  /** 표제어 */
+  hit: boolean;
+  /** 콜로케이션 부분 */
+  colloc: boolean;
+}
+
+/** 예문에서 처음 찾은 콜로케이션의 위치 */
+export function findCollocation(sentence: string, collocations: string[]): { index: number; end: number; colloc: string } | null {
+  for (const c of collocations) {
+    const m = collocationRegex(c)?.exec(sentence);
+    if (m) return { index: m.index, end: m.index + m[0].length, colloc: c };
+  }
+  // 목적어가 다르면 동사+전치사 부분만 (comply with rules → "comply with the dress code"의 comply with)
+  for (const c of collocations) {
+    const toks = collocTokens(c).filter((t) => !ARTICLES.has(t.toLowerCase()));
+    for (let n = toks.length - 1; n >= 2; n--) {
+      if (!PREPOSITIONS.has(toks[n - 1].toLowerCase())) continue;
+      const m = tokensRegex(toks.slice(0, n))?.exec(sentence);
+      if (m) return { index: m.index, end: m.index + m[0].length, colloc: c };
+    }
+  }
+  return null;
+}
+
+/** 예문을 표제어·콜로케이션 표시가 붙은 조각으로 나눈다 */
+export function splitExample(sentence: string, word: string, collocations: string[] = []): ExampleSegment[] {
+  const re = headwordRegex(word);
+  const hm = re ? re.exec(sentence) : null;
+  const head = hm ? { index: hm.index, end: hm.index + hm[0].length } : null;
+  const col = findCollocation(sentence, collocations);
+  const cuts = new Set([0, sentence.length]);
+  for (const r of [head, col]) {
+    if (r) {
+      cuts.add(r.index);
+      cuts.add(r.end);
+    }
+  }
+  const points = [...cuts].sort((a, b) => a - b);
+  const out: ExampleSegment[] = [];
+  for (let i = 0; i < points.length - 1; i++) {
+    const [s, e] = [points[i], points[i + 1]];
+    if (s === e) continue;
+    const seg = {
+      text: sentence.slice(s, e),
+      hit: !!head && s >= head.index && e <= head.end,
+      colloc: !!col && s >= col.index && e <= col.end,
+    };
+    const prev = out[out.length - 1];
+    if (prev && prev.hit === seg.hit && prev.colloc === seg.colloc) prev.text += seg.text;
+    else out.push(seg);
+  }
+  return out;
+}

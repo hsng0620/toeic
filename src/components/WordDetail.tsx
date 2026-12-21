@@ -1,5 +1,5 @@
 import { IMPORTANCE_LABEL, importanceStars, type Word } from '../data/vocab';
-import { splitHighlight } from '../lib/highlight';
+import { splitExample, type ExampleSegment } from '../lib/highlight';
 import { speak, speechSupported } from '../lib/speech';
 import { IconSpeaker } from './Icons';
 
@@ -14,10 +14,25 @@ const POS_FULL: Record<string, string> = {
 };
 
 export function Example({ word }: { word: Word }) {
+  // 콜로케이션 조각들은 하나의 표시로 묶는다
+  const groups: { colloc: boolean; segs: ExampleSegment[] }[] = [];
+  for (const seg of splitExample(word.example, word.word, word.collocations)) {
+    const last = groups[groups.length - 1];
+    if (last && last.colloc && seg.colloc) last.segs.push(seg);
+    else groups.push({ colloc: seg.colloc, segs: [seg] });
+  }
+  const render = (segs: ExampleSegment[]) =>
+    segs.map((seg, i) => (seg.hit ? <strong key={i}>{seg.text}</strong> : <span key={i}>{seg.text}</span>));
   return (
     <>
-      {splitHighlight(word.example, word.word).map((seg, i) =>
-        seg.hit ? <strong key={i}>{seg.text}</strong> : <span key={i}>{seg.text}</span>,
+      {groups.map((g, i) =>
+        g.colloc ? (
+          <mark className="ex-colloc" key={i}>
+            {render(g.segs)}
+          </mark>
+        ) : (
+          <span key={i}>{render(g.segs)}</span>
+        ),
       )}
     </>
   );

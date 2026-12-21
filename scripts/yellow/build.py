@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MAIN = ROOT / 'public/data/toeic_vocab_chapters.json'
 OUT = ROOT / 'public/data/yellow_vocab_chapters.json'
 EXTRA = Path(__file__).parent / 'extra.tsv'
+COLLOC = Path(__file__).parent / 'colloc.tsv'
 ID_BASE = 100000  # 기본 단어장과 겹치지 않는 단어 id
 
 # 엑셀 오타 수정
@@ -120,6 +121,19 @@ def load_extra():
     return extra
 
 
+def load_colloc():
+    out = {}
+    if COLLOC.exists():
+        for line in COLLOC.read_text(encoding='utf-8').splitlines():
+            if not line.strip() or line.startswith('#'):
+                continue
+            word, en, ko = (line.split('\t') + ['', ''])[:3]
+            en = [x.strip() for x in en.split('|') if x.strip()]
+            ko = [x.strip() for x in ko.split('|')]
+            out[word.strip().lower()] = (en, (ko + [''] * len(en))[: len(en)])
+    return out
+
+
 def main(xlsx):
     wb = openpyxl.load_workbook(xlsx, read_only=True)
     rows = [r for r in wb['Sheet1'].iter_rows(values_only=True)][1:]
@@ -129,6 +143,7 @@ def main(xlsx):
     for w in json.loads(MAIN.read_text(encoding='utf-8'))['words']:
         main_words.setdefault(w['word'].lower(), w)
     extra = load_extra()
+    colloc = load_colloc()
 
     words = []
     missing = []
@@ -173,6 +188,9 @@ def main(xlsx):
             if not ex:
                 missing.append((chapter, word, w['pos'], meaning))
         report.append((chapter, word, w['pos'], base['pos'] if base else '', meaning, base['meaning'] if base else '', w['example']))
+        # 콜로케이션이 없는 단어는 colloc.tsv에서 채운다
+        if not w['collocations'] and word.lower() in colloc:
+            w['collocations'], w['collocationsKo'] = colloc[word.lower()]
         if ex and ex.get('ipa'):
             w['ipa'] = ex['ipa']
         if not w.get('ipa'):
