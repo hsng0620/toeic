@@ -1,5 +1,5 @@
 import { IMPORTANCE_LABEL, importanceStars, type Word } from '../data/vocab';
-import { splitExample, type ExampleSegment } from '../lib/highlight';
+import { prepCollocation, splitExample, type ExampleSegment } from '../lib/highlight';
 import { speak, speechSupported } from '../lib/speech';
 import { IconSpeaker } from './Icons';
 
@@ -38,6 +38,12 @@ export function Example({ word }: { word: Word }) {
   );
 }
 
+/** 콜로케이션 목록: "표제어 + 전치사" 형태를 앞에 */
+function sortedCollocations(word: Word): { en: string; ko?: string }[] {
+  const list = word.collocations.map((en, i) => ({ en, ko: word.collocationsKo?.[i], prep: !!prepCollocation(en, word.word) }));
+  return [...list.filter((c) => c.prep), ...list.filter((c) => !c.prep)];
+}
+
 /** 카드 뒷면: 뜻, 품사, 유의어, 콜로케이션, 예문 */
 export function WordDetail({ word }: { word: Word }) {
   return (
@@ -73,10 +79,10 @@ export function WordDetail({ word }: { word: Word }) {
         <section className="detail-row">
           <h4>콜로케이션</h4>
           <ul className="colloc">
-            {word.collocations.map((c, i) => (
-              <li key={c}>
-                <span lang="en">{c}</span>
-                {word.collocationsKo?.[i] && <span className="colloc-ko">{word.collocationsKo[i]}</span>}
+            {sortedCollocations(word).map((c) => (
+              <li key={c.en}>
+                <span lang="en">{c.en}</span>
+                {c.ko && <span className="colloc-ko">{c.ko}</span>}
               </li>
             ))}
           </ul>

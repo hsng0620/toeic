@@ -199,7 +199,13 @@ const ARTICLES = new Set(['a', 'an', 'the']);
 /** 자리 표시 단어: 아무 단어(들)나 올 수 있다 */
 const PLACEHOLDERS = new Set(['sb', 'sth', 'somebody', 'something', 'someone', "one's", 'oneself']);
 
-const PREPOSITIONS = new Set(['with', 'to', 'for', 'on', 'in', 'of', 'from', 'about', 'at', 'by', 'into', 'over', 'out', 'up']);
+const PREPOSITIONS = new Set([
+  'with', 'to', 'for', 'on', 'in', 'of', 'from', 'about', 'at', 'by', 'into', 'onto', 'over', 'out', 'up', 'off',
+  'away', 'toward', 'towards', 'against', 'between', 'among', 'through', 'within', 'without', 'under', 'behind',
+  'beyond', 'during', 'upon', 'until', 'after', 'before', 'across', 'around', 'along', 'than',
+]);
+
+const isPlaceholder = (tok: string) => tok === '~' || tok === 'A' || tok === 'B' || PLACEHOLDERS.has(tok.toLowerCase());
 
 /** 콜로케이션 단어 목록 (괄호·대체어 제거) */
 function collocTokens(colloc: string): string[] {
@@ -222,7 +228,7 @@ function tokensRegex(raw: string[]): RegExp | null {
   for (const tok of raw) {
     const t = tok.toLowerCase();
     // 대문자 A, B는 "attribute A to B" 같은 자리 표시 (소문자 a는 관사)
-    if (tok === '~' || tok === 'A' || tok === 'B' || PLACEHOLDERS.has(t)) {
+    if (isPlaceholder(tok)) {
       parts.push('');
       continue;
     }
@@ -254,20 +260,35 @@ export interface ExampleSegment {
   colloc: boolean;
 }
 
-/** 예문에서 처음 찾은 콜로케이션의 위치 */
-export function findCollocation(sentence: string, collocations: string[]): { index: number; end: number; colloc: string } | null {
+/**
+ * 표제어 바로 뒤에 전치사가 오는 콜로케이션이면 전치사까지의 단어 목록 (refrain from smoking → refrain from).
+ * 표제어와 전치사 사이의 자리 표시(sb, sth, A)는 허용 (attribute A to B → attribute A to). 아니면 null
+ */
+export function prepCollocation(colloc: string, word: string): string[] | null {
+  const head = word.trim().toLowerCase();
+  if (!head || /\s/.test(head)) return null; // 숙어 표제어는 제외
+  const headRe = new RegExp(`^(?:${tokenPattern(head)})$`, 'i');
+  const toks = collocTokens(colloc);
+  const i = toks.findIndex((t) => headRe.test(t));
+  if (i < 0) return null;
+  let j = i + 1;
+  while (j < toks.length && (isPlaceholder(toks[j]) || ARTICLES.has(toks[j].toLowerCase()))) j++;
+  if (j >= toks.length || !PREPOSITIONS.has(toks[j].toLowerCase())) return null;
+  // out of, up to 처럼 이어지는 전치사까지
+  while (j + 1 < toks.length && PREPOSITIONS.has(toks[j + 1].toLowerCase())) j++;
+  return toks.slice(0, j + 1);
+}
+
+/** 예문에서 처음 찾은 "표제어 + 전치사" 콜로케이션의 위치 (전치사까지만) */
+export function findCollocation(
+  sentence: string,
+  collocations: string[],
+  word: string,
+): { index: number; end: number; colloc: string } | null {
   for (const c of collocations) {
-    const m = collocationRegex(c)?.exec(sentence);
+    const toks = prepCollocation(c, word);
+    const m = toks ? tokensRegex(toks)?.exec(sentence) : null;
     if (m) return { index: m.index, end: m.index + m[0].length, colloc: c };
-  }
-  // 목적어가 다르면 동사+전치사 부분만 (comply with rules → "comply with the dress code"의 comply with)
-  for (const c of collocations) {
-    const toks = collocTokens(c).filter((t) => !ARTICLES.has(t.toLowerCase()));
-    for (let n = toks.length - 1; n >= 2; n--) {
-      if (!PREPOSITIONS.has(toks[n - 1].toLowerCase())) continue;
-      const m = tokensRegex(toks.slice(0, n))?.exec(sentence);
-      if (m) return { index: m.index, end: m.index + m[0].length, colloc: c };
-    }
   }
   return null;
 }
@@ -277,7 +298,7 @@ export function splitExample(sentence: string, word: string, collocations: strin
   const re = headwordRegex(word);
   const hm = re ? re.exec(sentence) : null;
   const head = hm ? { index: hm.index, end: hm.index + hm[0].length } : null;
-  const col = findCollocation(sentence, collocations);
+  const col = findCollocation(sentence, collocations, word);
   const cuts = new Set([0, sentence.length]);
   for (const r of [head, col]) {
     if (r) {
