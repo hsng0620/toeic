@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MAIN = ROOT / 'public/data/toeic_vocab_chapters.json'
 OUT = ROOT / 'public/data/yellow_vocab_chapters.json'
 EXTRA = Path(__file__).parent / 'extra.tsv'
+POS = Path(__file__).parent / 'pos.tsv'
 COLLOC = Path(__file__).parent / 'colloc.tsv'
 ID_BASE = 100000  # 기본 단어장과 겹치지 않는 단어 id
 
@@ -97,7 +98,9 @@ def guess_pos(word, meaning):
     return 'n'
 
 
-def pick_pos(word, meaning, base, ex):
+def pick_pos(word, meaning, base, ex, fixed=None):
+    if fixed:
+        return fixed
     if ex and ex.get('pos'):
         return ex['pos']
     guess = guess_pos(word, meaning)
@@ -119,6 +122,17 @@ def load_extra():
                 'pos': pos.strip(), 'example': example.strip(), 'exampleKo': example_ko.strip(), 'ipa': ipa.strip(),
             }
     return extra
+
+
+def load_pos():
+    out = {}
+    if POS.exists():
+        for line in POS.read_text(encoding='utf-8').splitlines():
+            if not line.strip() or line.startswith('#'):
+                continue
+            word, pos = (line.split('\t') + [''])[:2]
+            out[word.strip().lower()] = pos.strip()
+    return out
 
 
 def load_colloc():
@@ -144,6 +158,7 @@ def main(xlsx):
         main_words.setdefault(w['word'].lower(), w)
     extra = load_extra()
     colloc = load_colloc()
+    fixed_pos = load_pos()
 
     words = []
     missing = []
@@ -162,7 +177,7 @@ def main(xlsx):
         w = {
             'id': ID_BASE + i + 1,
             'word': word,
-            'pos': pick_pos(word, meaning, base, ex),
+            'pos': pick_pos(word, meaning, base, ex, fixed_pos.get(f'{word.lower()}@{chapter}') or fixed_pos.get(word.lower())),
             'meaning': meaning,
             'synonyms': base['synonyms'] if base else [],
             'collocations': base['collocations'] if base else [],
@@ -188,9 +203,10 @@ def main(xlsx):
             if not ex:
                 missing.append((chapter, word, w['pos'], meaning))
         report.append((chapter, word, w['pos'], base['pos'] if base else '', meaning, base['meaning'] if base else '', w['example']))
-        # 콜로케이션이 없는 단어는 colloc.tsv에서 채운다
-        if not w['collocations'] and word.lower() in colloc:
-            w['collocations'], w['collocationsKo'] = colloc[word.lower()]
+        # colloc.tsv에 있으면 그것을 쓴다 (기본 단어장에 없는 단어, 또는 노랭이 뜻과 품사가 다른 단어)
+        c = colloc.get(f'{word.lower()}@{chapter}') or colloc.get(word.lower())
+        if c:
+            w['collocations'], w['collocationsKo'] = c
         if ex and ex.get('ipa'):
             w['ipa'] = ex['ipa']
         if not w.get('ipa'):

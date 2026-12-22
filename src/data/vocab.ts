@@ -81,7 +81,9 @@ export const POS_LABEL: Record<string, string> = {
   conj: '접',
 };
 
-export const posLabel = (pos: string) => POS_LABEL[pos] ?? pos;
+/** 품사가 여러 개면 쉼표로 이어 저장한다 ('n,v' → 명·동) */
+export const posList = (pos: string) => pos.split(',').map((p) => p.trim()).filter(Boolean);
+export const posLabel = (pos: string) => posList(pos).map((p) => POS_LABEL[p] ?? p).join('·');
 
 export const IMPORTANCE_LABEL: Record<number, string> = { 3: '최우선', 2: '중요', 1: '참고' };
 

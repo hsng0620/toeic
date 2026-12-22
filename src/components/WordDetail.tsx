@@ -1,4 +1,4 @@
-import { IMPORTANCE_LABEL, importanceStars, type Word } from '../data/vocab';
+import { IMPORTANCE_LABEL, importanceStars, posList, type Word } from '../data/vocab';
 import { prepCollocation, splitExample, type ExampleSegment } from '../lib/highlight';
 import { speak, speechSupported } from '../lib/speech';
 import { IconSpeaker } from './Icons';
@@ -49,7 +49,7 @@ export function WordDetail({ word }: { word: Word }) {
   return (
     <div className="detail">
       <p className="detail-meaning">
-        <span className="pos-tag">{POS_FULL[word.pos] ?? word.pos}</span>
+        <span className="pos-tag">{posList(word.pos).map((p) => POS_FULL[p] ?? p).join('·')}</span>
         {word.meaning}
       </p>
       {word.imp && (
