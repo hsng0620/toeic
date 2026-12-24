@@ -157,21 +157,35 @@ function tokenPattern(token: string): string {
 }
 
 export function headwordRegex(word: string): RegExp | null {
-  const tokens = word
+  const raw = word
     .replace(/\(.*?\)/g, ' ')
-    .replace(/[~/]/g, ' ')
+    .replace(/\//g, ' ')
+    .replace(/~/g, ' ~ ')
     .trim()
     .split(/\s+/)
     .filter(Boolean);
+  // 숙어의 자리 표시(both A and B, do one's best, so ~ that)는 빼고, 그 자리에 다른 말이 들어갈 수 있게 한다
+  const tokens: { tok: string; wide: boolean }[] = [];
+  let wide = false;
+  for (const tok of raw) {
+    if (raw.length > 1 && isPlaceholder(tok)) {
+      wide = tokens.length > 0;
+      continue;
+    }
+    tokens.push({ tok, wide });
+    wide = false;
+  }
   if (tokens.length === 0) return null;
-  const parts = tokens.map((tok, i) => {
+  const parts = tokens.map(({ tok }, i) => {
     if (i === 0) return `(?:${tokenPattern(tok)})`;
     // 마지막 단어는 복수형 허용 (fossil fuels)
     return i === tokens.length - 1 ? `${esc(tok.toLowerCase())}(?:s|es)?` : esc(tok.toLowerCase());
   });
-  // 구동사는 사이에 목적어가 끼어들 수 있다 (see her off, think it over)
-  const gap = tokens.length > 1 ? "\\s+(?:[A-Za-z']+\\s+){0,2}?" : '';
-  const body = parts[0] + (tokens.length > 1 ? gap + parts.slice(1).join('\\s+') : '');
+  // 구동사는 사이에 목적어가 끼어들 수 있다 (see her off, think it over). 자리 표시가 있던 곳은 더 넓게
+  const wideGap = "\\s+(?:[A-Za-z'-]+\\s+){0,4}?";
+  const gap = "\\s+(?:[A-Za-z']+\\s+){0,2}?";
+  let body = parts[0];
+  for (let i = 1; i < parts.length; i++) body += (tokens[i].wide ? wideGap : i === 1 ? gap : '\\s+') + parts[i];
   // 단어 경계: 영문자가 아닌 곳
   return new RegExp(`(?<![A-Za-zÀ-ÿ])${body}(?![A-Za-zÀ-ÿ])`, 'i');
 }

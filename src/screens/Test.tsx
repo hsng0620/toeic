@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { formatDays, startTest, type MultiMode } from '../app/actions';
+import { storageKey } from '../app/config';
 import { useProgress } from '../app/useProgress';
 import { IconBack } from '../components/Icons';
 import { remainingCount } from '../core/session';
@@ -8,7 +9,7 @@ import { navigate } from '../lib/router';
 import { chapterDeck, safeGet, safeSet, testDeck } from '../storage/progress';
 
 const LIMITS = [0, 30, 50, 100] as const; // 0 = 전체
-const MODE_KEY = 'hoedok:ui:multiMode';
+const MODE_KEY = storageKey('ui:multiMode');
 const MODES: { mode: MultiMode; label: string }[] = [
   { mode: 'read', label: '회독' },
   { mode: 'test', label: '테스트' },

@@ -8,6 +8,7 @@ import {
   startChapter,
   undoAnswer,
 } from '../app/actions';
+import { APP } from '../app/config';
 import { useProgress } from '../app/useProgress';
 import { IconClose, IconSpeaker, IconUndo } from '../components/Icons';
 import { WordDetail } from '../components/WordDetail';
@@ -129,6 +130,22 @@ export function Study({ vocab, deck }: { vocab: Vocab; deck: string }) {
   useEffect(() => {
     if (phase.kind === 'question' && settings.autoSpeak && word) speak(word.word);
   }, [phase.kind, word, settings.autoSpeak, cardKey]);
+
+  // 공부 안내 (회독 영단어): 모르겠음 뒤에는 따라 말하도록 발음을 한 번 더
+  const guide = APP.guide;
+  useEffect(() => {
+    if (phase.kind === 'unknown' && guide?.pronounceTip && word) speak(word.word);
+  }, [phase.kind, word, guide]);
+
+  // 공부 안내: 뜻을 보지도 답하지도 않고 오래 생각하고 있으면 "너무 오래 생각하지 말기"
+  const [slow, setSlow] = useState(false);
+  const thinkLimit = guide?.thinkLimitSec ?? 0;
+  useEffect(() => {
+    setSlow(false);
+    if (!thinkLimit || phase.kind !== 'question' || peek || wordId === null) return;
+    const t = window.setTimeout(() => setSlow(true), thinkLimit * 1000);
+    return () => window.clearTimeout(t);
+  }, [thinkLimit, phase.kind, peek, wordId, cardKey]);
 
   // 카드 탭: 문제일 때는 뜻 보기/숨기기, 알고있음 뒤 뜻을 보여주는 중이면 바로 다음
   const togglePeek = useCallback(() => {
@@ -291,11 +308,21 @@ export function Study({ vocab, deck }: { vocab: Vocab; deck: string }) {
                 phase.kind === 'question' &&
                 (peek ? (
                   <p className="quick-meaning">{word.meaning}</p>
+                ) : slow ? (
+                  <p className="think-nudge" role="status">
+                    너무 오래 생각하지 말기! 안 떠오르면 <b>모르겠음</b>
+                  </p>
                 ) : (
                   <p className="peek-hint">탭해서 뜻 보기</p>
                 ))
               )}
             </div>
+            {phase.kind === 'unknown' && guide?.pronounceTip && (
+              <p className="pronounce-tip">
+                <IconSpeaker />
+                {guide.pronounceTip}
+              </p>
+            )}
             {phase.kind === 'unknown' && <WordDetail word={word} />}
           </div>
           </div>
@@ -310,7 +337,7 @@ export function Study({ vocab, deck }: { vocab: Vocab; deck: string }) {
         ) : (
           <>
             <button
-              className={`btn btn-unknown ${flash === 'unknown' ? 'pop' : ''}`}
+              className={`btn btn-unknown ${flash === 'unknown' ? 'pop' : ''} ${slow ? 'nudge' : ''}`}
               onClick={() => onAnswer('unknown')}
             >
               모르겠음

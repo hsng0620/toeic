@@ -1,3 +1,4 @@
+import { APP, storageKey } from '../app/config';
 import { parseSession, type Session } from '../core/session';
 
 export interface Settings {
@@ -97,6 +98,8 @@ export const DEFAULT_SETTINGS: Settings = {
   knownRevealMs: 800,
   weakSince: '',
   speakInSilentMode: true,
+  // 앱마다 다른 기본값 (회독 영단어: 자동 발음 켜짐)
+  ...APP.settings,
 };
 
 export const emptyProgress = (): Progress => ({
@@ -277,8 +280,9 @@ export function applyLayout(p: Progress, layout: number): Progress {
 
 // ---------- localStorage (실패해도 앱은 동작) ----------
 
-const KEY = 'hoedok:progress:v1';
-const RESULT_KEY = 'hoedok:lastResult';
+// 앱마다 앞부분이 다르다 (회독 TOEIC: "hoedok:", 회독 영단어: "voca:")
+const KEY = storageKey('progress:v1');
+const RESULT_KEY = storageKey('lastResult');
 
 export function safeGet(key: string): string | null {
   try {
@@ -415,12 +419,15 @@ export function clearResult() {
 // ---------- 내보내기 / 불러오기 ----------
 
 export function exportJson(p: Progress): string {
-  return JSON.stringify({ app: 'hoedok', exportedAt: new Date().toISOString(), ...p }, null, 2);
+  return JSON.stringify({ app: APP.storage, exportedAt: new Date().toISOString(), ...p }, null, 2);
 }
 
+/** 백업 파일을 읽는다. 다른 앱(예: 회독 TOEIC ↔ 회독 영단어)의 백업이면 null */
 export function importJson(text: string): Progress | null {
   try {
-    return parseProgress(JSON.parse(text));
+    const raw = JSON.parse(text);
+    if (raw && typeof raw === 'object' && 'app' in raw && raw.app !== APP.storage) return null;
+    return parseProgress(raw);
   } catch {
     return null;
   }

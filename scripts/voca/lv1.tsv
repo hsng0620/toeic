@@ -1,0 +1,858 @@
+# Lv.1 초등 필수 단어: 단어<TAB>품사<TAB>뜻<TAB>예문<TAB>예문 해석<TAB>(발음기호, 생략 가능)
+# 교육부 초등 권장 어휘(2015 개정)를 바탕으로 a, the, he 같은 기능어는 빼고 eat, sad 같은 빠진 기본 단어를 보탰다
+have	v	가지다; 먹다; (병이) 있다	I have a cold.	나는 감기에 걸렸다.
+all	adj,pron	모든; 모두	All my friends came to my party.	내 친구들 모두 내 파티에 왔다.
+so	adv,conj	매우, 그렇게; 그래서	I was tired, so I went to bed early.	나는 피곤해서 일찍 잤다.
+if	conj	만약 ~라면	If it rains, we'll stay home.	비가 오면 우리는 집에 있을 거야.
+can	aux,n	~할 수 있다; 깡통	Can you swim?	너 수영할 수 있니?
+will	aux,n	~할 것이다; 의지	I will call you tomorrow.	내일 전화할게.
+just	adv	막, 방금; 단지; 꼭	I just finished my homework.	나는 방금 숙제를 끝냈다.
+like	v,prep	좋아하다; ~처럼	I like ice cream.	나는 아이스크림을 좋아한다.
+about	prep,adv	~에 대해; 약, 대략	Let's talk about our weekend.	우리 주말에 대해 이야기하자.
+out	adv	밖으로, 밖에	Let's go out and play.	밖에 나가서 놀자.
+do	v	하다	I do my homework after dinner.	나는 저녁 먹고 숙제를 한다.
+time	n	시간; 때; ~번	What time is it now?	지금 몇 시야?
+get	v	얻다, 받다; ~하게 되다	I got a letter from my friend.	나는 친구에게서 편지를 받았다.
+new	adj	새로운	I got a new phone.	나는 새 휴대폰이 생겼다.
+people	n	사람들	Many people visit Jeju every year.	매년 많은 사람들이 제주를 방문한다.
+some	adj,pron	약간의, 몇몇의; 일부	I bought some apples.	나는 사과를 몇 개 샀다.
+also	adv	또한, ~도	She is smart and also kind.	그녀는 똑똑하고 또한 친절하다.
+other	adj,pron	다른; 다른 사람(것)	Do you have any other questions?	다른 질문 있니?
+than	conj,prep	~보다	He is taller than me.	그는 나보다 키가 크다.
+good	adj	좋은; 잘하는	This is a good idea.	이거 좋은 생각이다.
+only	adj,adv	유일한; 오직, 단지	He is an only child.	그는 외동이다.
+after	prep,conj	~ 후에, ~ 뒤에	Let's play soccer after school.	방과 후에 축구하자.
+into	prep	~ 안으로	He jumped into the pool.	그는 수영장 안으로 뛰어들었다.
+know	v	알다	Do you know his name?	너 그의 이름 아니?
+see	v	보다; 만나다; 알다	I see what you mean.	무슨 말인지 알겠어.
+make	v	만들다; ~하게 하다	Let's make a snowman.	눈사람 만들자.
+over	prep,adv	~ 위에, ~ 위로; 끝난	The plane flew over the city.	비행기가 도시 위로 날아갔다.
+think	v	생각하다	What do you think?	너는 어떻게 생각해?
+any	adj	어떤, 조금이라도	Do you have any questions?	질문 있니?
+then	adv	그때; 그러고 나서; 그러면	I was in Busan then.	나는 그때 부산에 있었다.
+back	n,adv	등; 뒤로, 다시	Please come back by six.	6시까지 돌아와.
+want	v	원하다	I want a new bike.	나는 새 자전거를 갖고 싶다.
+because	conj	~ 때문에	I stayed home because it rained.	비가 와서 나는 집에 있었다.
+go	v	가다	Let's go to the park.	공원에 가자.
+well	adv,adj,n	잘; 건강한; 우물	She speaks English well.	그녀는 영어를 잘한다.
+way	n	길; 방법	Can you tell me the way to the station?	역으로 가는 길 좀 알려 주시겠어요?
+much	adj,adv	(양이) 많은; 많이, 훨씬	Thank you very much.	정말 고마워.
+very	adv	매우, 아주	It's very cold today.	오늘은 아주 춥다.
+May	n	5월	Children's Day is in May.	어린이날은 5월에 있다.
+may	aux	~일지도 모른다; ~해도 된다	May I come in?	들어가도 될까요?
+need	v,n	필요하다; 필요	I need your help.	나는 너의 도움이 필요해.
+really	adv	정말, 실제로	I really like this song.	나는 이 노래가 정말 좋다.
+right	adj,n,adv	옳은; 오른쪽의; 권리; 바로	You're right.	네 말이 맞아.
+work	v,n	일하다; (기계가) 작동하다; 일	My phone doesn't work.	내 휴대폰이 작동하지 않는다.
+year	n	해, 년; ~살	I'm fifteen years old.	나는 열다섯 살이다.
+day	n	날, 하루; 낮	Have a nice day!	좋은 하루 보내!
+too	adv	너무; ~도, 또한	This shirt is too big.	이 셔츠는 너무 크다.
+before	prep,conj	~ 전에	Wash your hands before dinner.	저녁 먹기 전에 손을 씻어라.
+off	adv,prep	떨어져; 꺼져	Turn off the TV.	텔레비전을 꺼라.
+take	v	가지고 가다, 데려가다; (시간이) 걸리다; 타다	It takes ten minutes to walk to school.	학교까지 걸어서 10분 걸린다.
+many	adj	(수가) 많은	There are many books in the library.	도서관에는 책이 많다.
+never	adv	결코 ~않다, 한 번도 ~않다	I have never been to Japan.	나는 일본에 한 번도 가 본 적이 없다.
+life	n	삶, 인생; 생명	Life is full of surprises.	인생은 놀라운 일로 가득하다.
+say	v	말하다	What did you say?	너 뭐라고 했어?
+world	n	세계, 세상	English is spoken all over the world.	영어는 전 세계에서 쓰인다.
+down	adv,prep	아래로	Sit down, please.	앉으세요.
+great	adj	훌륭한, 멋진; 큰	That's a great idea!	그거 멋진 생각이다!
+through	prep	~을 통해, ~을 지나서	The train went through a tunnel.	기차가 터널을 통과했다.
+last	adj,v	마지막의; 지난; 계속되다	I saw him last week.	나는 지난주에 그를 보았다.
+love	v,n	사랑하다; 사랑	I love my family.	나는 우리 가족을 사랑한다.
+man	n	남자; 사람	The man is my uncle.	그 남자는 우리 삼촌이다.
+home	n,adv	집, 가정; 집에	I stayed at home all day.	나는 하루 종일 집에 있었다.
+long	adj	긴; 오랜	She has long hair.	그녀는 머리가 길다.
+look	v	보다; ~해 보이다	You look tired today.	너 오늘 피곤해 보인다.
+use	v,n	사용하다; 사용	Can I use your phone?	네 전화 좀 써도 될까?	juz
+same	adj	같은	We are in the same class.	우리는 같은 반이다.
+every	adj	모든, ~마다	I walk my dog every day.	나는 매일 개를 산책시킨다.
+come	v	오다	Come here, please.	이리 와 줘.
+around	prep,adv	~ 주위에, ~을 돌아; 대략	We sat around the table.	우리는 탁자 주위에 앉았다.
+between	prep	~ 사이에	The bank is between the school and the park.	은행은 학교와 공원 사이에 있다.
+always	adv	항상, 언제나	He always gets up at seven.	그는 항상 7시에 일어난다.
+find	v	찾다, 발견하다	I can't find my key.	열쇠를 못 찾겠어.
+help	v,n	돕다; 도움	Can you help me?	나 좀 도와줄래?
+high	adj,adv	높은; 높이	The mountain is very high.	그 산은 아주 높다.
+little	adj	작은; 약간의, 거의 없는	I have a little money.	나는 돈이 조금 있다.
+old	adj	늙은, 나이 든; 오래된; ~살의	How old are you?	너 몇 살이니?
+under	prep	~ 아래에	The cat is under the table.	고양이가 탁자 아래에 있다.
+game	n	게임, 경기	Let's play a game.	게임하자.
+thing	n	것, 물건; 일	I have many things to do today.	나는 오늘 할 일이 많다.
+give	v	주다	Give me your hand.	손을 이리 줘.
+house	n	집	My house is near the school.	우리 집은 학교 근처에 있다.
+place	n	장소, 곳	This is a nice place to study.	여기는 공부하기 좋은 곳이다.
+school	n	학교	I go to school by bus.	나는 버스를 타고 학교에 간다.
+again	adv	다시, 또	Can you say that again?	그거 다시 말해 줄래?
+next	adj,adv	다음의; 다음에	See you next week.	다음 주에 봐.
+end	n,v	끝; 끝나다	The movie ends at nine.	영화는 9시에 끝난다.
+must	aux	~해야 한다; ~임이 틀림없다	You must wear a seat belt.	너는 안전벨트를 매야 한다.
+show	v,n	보여 주다; 쇼, 공연	Show me your picture.	네 그림 보여 줘.
+big	adj	큰	They live in a big house.	그들은 큰 집에 산다.
+feel	v	느끼다	I feel happy today.	나는 오늘 기분이 좋다.
+sure	adj,adv	확실한, 확신하는; 물론	Are you sure?	너 확실해?
+team	n	팀	Our team won the game.	우리 팀이 경기에서 이겼다.
+family	n	가족	There are four people in my family.	우리 가족은 네 명이다.
+keep	v	유지하다; 계속 ~하다; 보관하다	Keep the window open.	창문을 열어 둬.
+please	adv,v	제발, 부디; 기쁘게 하다	Please be quiet.	조용히 해 주세요.
+put	v	놓다, 두다	Put your bag on the desk.	가방을 책상 위에 놓아라.
+money	n	돈	I saved money to buy a bike.	나는 자전거를 사려고 돈을 모았다.
+free	adj	자유로운; 한가한; 무료의	Are you free this Saturday?	이번 토요일에 시간 있니?
+away	adv	떨어져, 멀리	The school is two kilometers away.	학교는 2킬로미터 떨어져 있다.
+left	n,adj	왼쪽; 왼쪽의	Turn left at the bank.	은행에서 왼쪽으로 돌아라.
+number	n	수, 숫자; 번호	What's your phone number?	너 전화번호가 뭐야?
+city	n	도시	Seoul is a big city.	서울은 큰 도시다.
+lot	n	많음	I have a lot of friends.	나는 친구가 많다.
+name	n,v	이름; 이름을 붙이다	What's your name?	이름이 뭐니?
+night	n	밤	Good night. Sleep well.	잘 자. 푹 자.
+play	v,n	놀다; (경기를) 하다; 연주하다; 연극	Let's play soccer.	축구하자.
+until	prep,conj	~까지	Wait here until I come back.	내가 돌아올 때까지 여기서 기다려.
+few	adj	(수가) 적은; 몇몇의	Only a few students came.	학생 몇 명만 왔다.
+let	v	~하게 하다, 허락하다	Let me help you.	내가 도와줄게.
+real	adj	진짜의, 실제의	Is that a real diamond?	그거 진짜 다이아몬드야?
+different	adj	다른	My sister and I have different hobbies.	언니와 나는 취미가 다르다.
+set	v,n	놓다, 차리다; (시계 등을) 맞추다; 세트	I set my alarm for six.	나는 알람을 6시에 맞췄다.
+god	n	신, 하느님	The Greeks believed in many gods.	그리스 사람들은 많은 신을 믿었다.
+group	n	무리, 모둠, 그룹	We worked in groups of four.	우리는 네 명씩 모둠을 지어 활동했다.
+top	n,adj	꼭대기, 위; 최고의	We reached the top of the mountain.	우리는 산꼭대기에 도착했다.
+care	n,v	돌봄, 주의; 신경 쓰다	I don't care what they say.	나는 그들이 뭐라고 하든 신경 안 써.
+start	v,n	시작하다; 시작	Let's start the class.	수업을 시작합시다.
+week	n	주, 일주일	I go swimming three times a week.	나는 일주일에 세 번 수영하러 간다.
+case	n	경우; 상자, 케이스	Put your glasses in the case.	안경을 케이스에 넣어라.
+person	n	사람	She is a very kind person.	그녀는 아주 친절한 사람이다.
+today	n,adv	오늘	Today is my birthday.	오늘은 내 생일이다.
+change	v,n	바꾸다, 변하다; 변화; 거스름돈	She changed her hairstyle.	그녀는 머리 모양을 바꿨다.
+enough	adj,adv	충분한; 충분히	We have enough time.	우리는 시간이 충분하다.
+full	adj	가득 찬; 배부른	I'm full. I can't eat any more.	배불러. 더는 못 먹겠어.
+live	v	살다	I live in Seoul.	나는 서울에 산다.	lɪv
+point	n,v	요점; 점수; 가리키다	He pointed at the map.	그는 지도를 가리켰다.
+read	v	읽다	I read a book every night.	나는 매일 밤 책을 읽는다.	rid
+yet	adv	아직; 벌써	I haven't finished my homework yet.	나는 아직 숙제를 다 못 끝냈다.
+bad	adj	나쁜	I had a bad dream last night.	나는 어젯밤 나쁜 꿈을 꾸었다.
+hard	adj,adv	단단한; 어려운; 열심히	He studies hard.	그는 열심히 공부한다.
+once	adv	한 번; 한때	I go swimming once a week.	나는 일주일에 한 번 수영하러 간다.
+tell	v	말하다; 알려 주다	Tell me about your family.	너희 가족에 대해 말해 줘.
+music	n	음악	I listen to music every day.	나는 매일 음악을 듣는다.
+stop	v,n	멈추다, 그만하다; 정류장	Stop talking, please.	이야기 좀 그만해 주세요.
+water	n,v	물; 물을 주다	Water the flowers every day.	매일 꽃에 물을 줘라.
+call	v,n	부르다; 전화하다; 전화	I'll call you tonight.	오늘 밤에 전화할게.
+head	n	머리	He hit his head on the door.	그는 문에 머리를 부딪쳤다.
+small	adj	작은	This shirt is too small for me.	이 셔츠는 나에게 너무 작다.
+white	adj,n	흰; 흰색	Snow is white.	눈은 하얗다.
+far	adv,adj	멀리; 먼	My school is not far from here.	우리 학교는 여기서 멀지 않다.
+job	n	일, 직업	My uncle got a new job.	우리 삼촌은 새 직장을 구하셨다.
+side	n	옆, 쪽, 측면	There are trees on both sides of the road.	길 양쪽에 나무가 있다.
+try	v,n	노력하다; 시도하다, 해 보다; 시도	Try this cake. It's delicious.	이 케이크 먹어 봐. 맛있어.
+later	adv	나중에	See you later!	나중에 봐!
+line	n	선, 줄	Please stand in line.	줄을 서 주세요.
+party	n	파티	I'm having a birthday party.	나는 생일 파티를 열 거야.
+run	v	달리다; 운영하다	Don't run in the hallway.	복도에서 뛰지 마라.
+service	n	서비스; 봉사	The service at this restaurant is good.	이 식당은 서비스가 좋다.
+country	n	나라; 시골	Which country do you want to visit?	너는 어느 나라에 가 보고 싶니?
+open	v,adj	열다; 열린	Open your books to page 10.	책 10쪽을 펴라.
+season	n	계절	Which season do you like best?	너는 어느 계절을 가장 좋아하니?
+thank	v	감사하다	Thank you for your help.	도와줘서 고마워.
+black	adj,n	검은; 검은색	He has black hair.	그는 머리카락이 검다.
+together	adv	함께, 같이	Let's study together.	같이 공부하자.
+war	n	전쟁	Many people died in the war.	그 전쟁에서 많은 사람이 죽었다.
+car	n	자동차	My dad washes his car on Sundays.	우리 아빠는 일요일마다 세차를 하신다.
+face	n,v	얼굴; 마주하다	Wash your face with cold water.	찬물로 세수해라.
+kind	adj,n	친절한; 종류	She is kind to everyone.	그녀는 모든 사람에게 친절하다.
+maybe	adv	아마	Maybe it will rain tomorrow.	아마 내일 비가 올 거야.
+story	n	이야기; (건물의) 층	Tell me a funny story.	재미있는 이야기 해 줘.
+course	n	과정, 강좌; 코스	I'm taking a cooking course.	나는 요리 강좌를 듣고 있다.
+hope	v,n	바라다, 희망하다; 희망	I hope you get well soon.	네가 빨리 낫기를 바라.
+news	n	소식, 뉴스	I have good news for you.	너에게 좋은 소식이 있어.
+book	n,v	책; 예약하다	I read a book before bed.	나는 자기 전에 책을 읽는다.
+early	adj,adv	이른; 일찍	I got up early this morning.	나는 오늘 아침 일찍 일어났다.
+post	n,v	우편; 게시하다	I sent the letter by post.	나는 그 편지를 우편으로 보냈다.
+video	n	영상, 비디오	We watched a video in class.	우리는 수업 시간에 영상을 봤다.
+young	adj	어린, 젊은	My mother looks young.	우리 엄마는 젊어 보이신다.
+ago	adv	~ 전에	I met him two years ago.	나는 2년 전에 그를 만났다.
+talk	v,n	말하다, 이야기하다; 이야기	Let's talk about it later.	그거 나중에 이야기하자.
+fact	n	사실	It's a fact, not a story.	그건 지어낸 이야기가 아니라 사실이다.
+half	n,adj	절반; 반의	I ate half of the pizza.	나는 피자를 절반 먹었다.
+hand	n,v	손; 건네주다	Raise your hand if you know the answer.	답을 알면 손을 들어라.
+often	adv	자주, 종종	I often go to the library.	나는 자주 도서관에 간다.
+become	v	~이 되다	She wants to become a doctor.	그녀는 의사가 되고 싶어 한다.
+body	n	몸, 신체	Exercise is good for your body.	운동은 몸에 좋다.
+food	n	음식	Korean food is delicious.	한국 음식은 맛있다.
+office	n	사무실	My father works in an office.	우리 아버지는 사무실에서 일하신다.
+pay	v	(돈을) 내다, 지불하다	I paid ten dollars for this book.	나는 이 책에 10달러를 냈다.
+problem	n	문제	Can you solve this problem?	이 문제를 풀 수 있니?
+south	n,adj	남쪽; 남쪽의	Busan is in the south of Korea.	부산은 한국의 남쪽에 있다.
+true	adj	사실인, 진짜의	Is that story true?	그 이야기 사실이야?
+large	adj	큰, 넓은	He lives in a large house.	그는 큰 집에 산다.
+room	n	방; 공간, 자리	My room is small but nice.	내 방은 작지만 좋다.
+win	v	이기다; (상을) 타다	We won the game.	우리가 경기에서 이겼다.
+wrong	adj	틀린, 잘못된	Sorry, I called the wrong number.	죄송해요, 전화를 잘못 걸었어요.
+along	prep	~을 따라	We walked along the river.	우리는 강을 따라 걸었다.
+girl	n	소녀, 여자아이	The girl is my sister.	그 소녀는 내 여동생이다.
+matter	n,v	문제, 일; 중요하다	What's the matter with you?	너 무슨 일 있어?
+pretty	adj,adv	예쁜; 꽤	What a pretty dress!	정말 예쁜 원피스구나!
+remember	v	기억하다	I remember his name.	나는 그의 이름을 기억한다.
+air	n	공기, 공중	The air is fresh in the mountains.	산에서는 공기가 맑다.
+friend	n	친구	She is my best friend.	그녀는 내 가장 친한 친구다.
+hit	v	치다, 때리다	He hit the ball hard.	그는 공을 세게 쳤다.
+nice	adj	좋은, 멋진; 친절한	Have a nice weekend.	주말 잘 보내.
+understand	v	이해하다	I don't understand this question.	나는 이 문제를 이해 못 하겠다.
+class	n	수업; 학급, 반	We have six classes today.	우리는 오늘 수업이 여섯 개 있다.
+close	v,adj	닫다; 가까운	Please close the door.	문 좀 닫아 주세요.	kloʊz
+idea	n	생각, 아이디어	I have a good idea.	나한테 좋은 생각이 있어.
+happy	adj	행복한, 기쁜	I'm so happy to see you.	너를 봐서 정말 기뻐.
+move	v	움직이다; 이사하다	We moved to a new house.	우리는 새집으로 이사했다.
+question	n	질문; 문제	May I ask a question?	질문 하나 해도 될까요?
+wait	v	기다리다	Please wait for me.	나를 기다려 줘.
+woman	n	여자, 여성	The woman is a famous writer.	그 여자는 유명한 작가다.
+ask	v	묻다; 부탁하다	Can I ask you a question?	질문 하나 해도 될까?
+late	adj,adv	늦은; 늦게	Don't be late for school.	학교에 늦지 마.
+leave	v	떠나다; 남기다, 두고 오다	I left my umbrella on the bus.	나는 버스에 우산을 두고 내렸다.
+north	n,adj	북쪽; 북쪽의	Birds fly north in spring.	새들은 봄에 북쪽으로 날아간다.
+special	adj	특별한	Today is a special day for me.	오늘은 나에게 특별한 날이다.
+watch	v,n	보다, 지켜보다; 손목시계	I watched a movie last night.	나는 어젯밤에 영화를 봤다.
+light	n,adj	빛, 전등; 가벼운; 밝은	Turn off the light, please.	불 좀 꺼 주세요.
+low	adj	낮은	The chair is too low for me.	그 의자는 나에게 너무 낮다.
+million	num	100만	A million people live in this city.	이 도시에는 100만 명이 산다.
+morning	n	아침, 오전	Good morning, everyone!	여러분, 안녕하세요! (아침 인사)
+police	n	경찰	Call the police!	경찰을 불러!
+short	adj	짧은; 키가 작은	My hair is short.	내 머리는 짧다.
+stay	v	머무르다; 계속 ~이다	I stayed at my aunt's house.	나는 이모 댁에서 지냈다.
+age	n	나이	We are the same age.	우리는 나이가 같다.
+buy	v	사다	I bought a new bag yesterday.	나는 어제 새 가방을 샀다.
+red	adj,n	빨간; 빨간색	She has a red umbrella.	그녀는 빨간 우산을 가지고 있다.
+soon	adv	곧, 이내	Dinner will be ready soon.	저녁이 곧 준비될 거야.
+turn	v,n	돌다, 돌리다; 차례	It's your turn.	네 차례야.
+among	prep	~ 사이에, ~ 중에	She is popular among her classmates.	그녀는 반 친구들 사이에서 인기가 많다.
+heart	n	심장; 마음	She has a kind heart.	그녀는 마음씨가 착하다.
+act	v,n	행동하다, 연기하다; 행동	He acted like a little child.	그는 어린아이처럼 행동했다.
+child	n	아이, 어린이	The child is playing with a toy.	그 아이는 장난감을 가지고 놀고 있다.
+fire	n	불; 화재	Firefighters put out the fire.	소방관들이 불을 껐다.
+fun	n,adj	재미; 재미있는	We had a lot of fun at the zoo.	우리는 동물원에서 아주 재미있게 놀았다.
+behind	prep	~ 뒤에	The cat is hiding behind the sofa.	고양이가 소파 뒤에 숨어 있다.
+building	n	건물	That building is very tall.	저 건물은 아주 높다.
+easy	adj	쉬운	The test was easy.	시험이 쉬웠다.
+market	n	시장	We bought fruit at the market.	우리는 시장에서 과일을 샀다.
+plan	n,v	계획; 계획하다	What are your plans for the vacation?	방학 계획이 뭐야?
+west	n,adj	서쪽; 서쪽의	The sun sets in the west.	해는 서쪽으로 진다.
+front	n	앞, 앞쪽	Let's meet in front of the school.	학교 앞에서 만나자.
+list	n	목록, 명단	Make a shopping list.	장 볼 목록을 만들어라.
+ready	adj	준비가 된	Are you ready to go?	갈 준비 됐니?
+sometimes	adv	때때로, 가끔	I sometimes walk to school.	나는 가끔 학교에 걸어간다.
+son	n	아들	They have a son and a daughter.	그들에게는 아들 하나와 딸 하나가 있다.
+street	n	거리, 길	There are many shops on this street.	이 거리에는 가게가 많다.
+bring	v	가져오다, 데려오다	Don't forget to bring your textbook.	교과서 가져오는 것 잊지 마.
+example	n	예, 보기	Can you give me an example?	예를 하나 들어 줄래?
+meet	v	만나다	Nice to meet you.	만나서 반가워.
+baby	n	아기	The baby is sleeping now.	아기가 지금 자고 있다.
+chance	n	기회; 가능성	Give me one more chance.	나에게 한 번 더 기회를 줘.
+father	n	아버지	My father works at a bank.	우리 아버지는 은행에서 일하신다.
+March	n	3월	School starts in March in Korea.	한국에서는 3월에 학교가 시작한다.
+song	n	노래	Let's sing a song together.	같이 노래 부르자.
+study	v,n	공부하다; 공부, 연구	I study English every day.	나는 매일 영어를 공부한다.
+word	n	단어, 말	What does this word mean?	이 단어는 무슨 뜻이야?
+across	prep	~을 건너서, ~을 가로질러	We walked across the street.	우리는 길을 건너갔다.
+month	n	달, 월	I visit my grandparents every month.	나는 매달 조부모님 댁에 간다.
+board	n	판, 칠판; 게시판	The teacher wrote on the board.	선생님이 칠판에 글을 쓰셨다.
+cut	v	자르다, 베다	Cut the paper in half.	종이를 반으로 잘라라.
+field	n	들판; 경기장; 분야	Cows are eating grass in the field.	소들이 들판에서 풀을 먹고 있다.
+mother	n	어머니	My mother is a good cook.	우리 어머니는 요리를 잘하신다.
+road	n	도로, 길	Be careful on the road.	길에서 조심해.
+town	n	마을, 소도시	I grew up in a small town.	나는 작은 마을에서 자랐다.
+fight	v,n	싸우다; 싸움	My brothers often fight.	우리 형제들은 자주 싸운다.
+fine	adj	좋은; 건강한; (날씨가) 맑은	I'm fine, thank you.	잘 지내, 고마워.
+hear	v	듣다, 들리다	Can you hear me?	내 말 들리니?
+rest	n,v	휴식; 나머지; 쉬다	You need some rest.	너는 좀 쉬어야 해.
+space	n	우주; 공간	I want to travel to space.	나는 우주로 여행하고 싶다.
+summer	n	여름	We go to the beach every summer.	우리는 여름마다 해변에 간다.
+wife	n	아내	His wife is a doctor.	그의 아내는 의사다.
+beautiful	adj	아름다운	What a beautiful flower!	정말 아름다운 꽃이구나!
+date	n	날짜; 데이트	What's the date today?	오늘이 며칠이지?
+land	n,v	땅, 육지; 착륙하다	The plane landed safely.	비행기가 안전하게 착륙했다.
+strong	adj	강한, 튼튼한	He is very strong.	그는 아주 힘이 세다.
+June	n	6월	It often rains in June.	6월에는 비가 자주 온다.
+record	n,v	기록; 기록하다, 녹음하다	He broke the world record.	그는 세계 기록을 깼다.	ˈrekərd
+club	n	동아리, 클럽	I joined the book club.	나는 독서 동아리에 가입했다.
+film	n	영화; 필름	Let's watch a film tonight.	오늘 밤에 영화 보자.
+lead	v	이끌다, 안내하다	She led the team to victory.	그녀는 팀을 승리로 이끌었다.	lid
+share	v	나누다, 함께 쓰다	I share a room with my sister.	나는 언니와 방을 같이 쓴다.
+April	n	4월	My birthday is in April.	내 생일은 4월이다.
+center	n	중심, 중앙; 센터	There is a fountain in the center of the park.	공원 한가운데에 분수가 있다.
+dead	adj	죽은	The plant is dead because I forgot to water it.	물 주는 걸 잊어서 식물이 죽었다.
+English	n	영어	I study English every day.	나는 매일 영어를 공부한다.
+happen	v	(일이) 일어나다, 생기다	What happened to you?	너 무슨 일 있었니?
+hold	v	잡다, 들다; 열다, 개최하다	Hold my hand.	내 손을 잡아.
+player	n	선수; 연주자	He is a famous soccer player.	그는 유명한 축구 선수다.
+return	v,n	돌아오다; 돌려주다; 귀환	Please return the book by Friday.	금요일까지 책을 반납해 주세요.
+star	n	별; 스타	Look at the stars in the sky.	하늘의 별을 봐.
+test	n,v	시험, 검사; 시험하다	I have a math test tomorrow.	나는 내일 수학 시험이 있다.
+break	v,n	깨다, 부수다; 휴식	Be careful not to break the glass.	유리잔을 깨지 않도록 조심해.
+hour	n	시간, 1시간	I study for two hours every day.	나는 매일 두 시간씩 공부한다.
+middle	n,adj	중간, 한가운데; 중간의	There is a table in the middle of the room.	방 한가운데에 탁자가 있다.
+present	n,adj	선물; 현재; 참석한	I got a present from my friend.	나는 친구에게서 선물을 받았다.	ˈprezənt
+sorry	adj	미안한; 유감스러운	I'm sorry I'm late.	늦어서 미안해.
+wish	v,n	바라다, 원하다; 소원	I wish you good luck.	행운을 빌게.
+answer	n,v	대답, 답; 대답하다	Do you know the answer?	너 답을 아니?
+boy	n	소년, 남자아이	The boy is my cousin.	그 소년은 내 사촌이다.
+gold	n,adj	금; 금으로 된	She won a gold medal.	그녀는 금메달을 땄다.
+guess	v,n	추측하다, 알아맞히다; 추측	Guess what I have in my hand.	내 손에 뭐가 있는지 맞혀 봐.
+interest	n,v	관심, 흥미; 관심을 끌다	I have a great interest in science.	나는 과학에 관심이 많다.
+July	n	7월	Summer vacation starts in July.	여름 방학은 7월에 시작한다.
+king	n	왕	The king lived in a big castle.	그 왕은 큰 성에서 살았다.
+learn	v	배우다	I want to learn Chinese.	나는 중국어를 배우고 싶다.
+bank	n	은행	I put my money in the bank.	나는 돈을 은행에 넣었다.
+church	n	교회	They go to church on Sundays.	그들은 일요일마다 교회에 간다.
+east	n,adj	동쪽; 동쪽의	The sun rises in the east.	해는 동쪽에서 뜬다.
+hot	adj	더운, 뜨거운; 매운	The soup is too hot.	수프가 너무 뜨겁다.
+movie	n	영화	Let's go to the movies.	영화 보러 가자.
+park	n,v	공원; 주차하다	Let's take a walk in the park.	공원에서 산책하자.
+cool	adj	시원한; 멋진	It's cool in the evening.	저녁에는 시원하다.
+ground	n	땅, 지면	The ground is wet after the rain.	비가 온 뒤라 땅이 젖어 있다.
+September	n	9월	The new semester starts in September.	새 학기가 9월에 시작한다.
+sound	n,v	소리; ~하게 들리다	That sounds great!	그거 좋겠다! (좋게 들린다!)
+usually	adv	보통, 대개	I usually get up at seven.	나는 보통 7시에 일어난다.
+follow	v	따라가다; 따르다	Follow me, please.	저를 따라오세요.
+round	adj,prep	둥근; ~을 돌아	The earth is round.	지구는 둥글다.
+stand	v	서다; 참다	Stand up, please.	일어서 주세요.
+blue	adj,n	파란; 파란색	The sky is blue today.	오늘은 하늘이 파랗다.
+drive	v	운전하다	My mom drives me to school.	엄마가 나를 학교까지 차로 데려다주신다.
+eat	v	먹다	What do you want to eat?	너 뭐 먹고 싶어?
+fall	v,n	떨어지다, 넘어지다; 가을	Be careful not to fall.	넘어지지 않게 조심해.
+fast	adj,adv	빠른; 빨리	He runs very fast.	그는 아주 빨리 달린다.
+green	adj,n	초록색의; 초록색	Green means "go."	초록색은 "가라"는 뜻이다.
+model	n	모형; 모델	He made a model airplane.	그는 모형 비행기를 만들었다.
+picture	n	그림; 사진	Let's take a picture together.	같이 사진 찍자.
+size	n	크기, 치수	What size are your shoes?	너 신발 치수가 뭐야?
+step	n	걸음; 단계; 계단	Watch your step.	발밑 조심해.
+key	n	열쇠; 핵심	I lost my key.	나는 열쇠를 잃어버렸다.
+mom	n	엄마	My mom is a nurse.	우리 엄마는 간호사이시다.
+page	n	쪽, 페이지	Open your book to page 25.	책 25쪽을 펴라.
+science	n	과학	We did an experiment in science class.	우리는 과학 시간에 실험을 했다.
+brother	n	형, 오빠, 남동생	I have one older brother.	나는 형이 한 명 있다.
+cup	n	컵, 잔	Would you like a cup of tea?	차 한 잔 드시겠어요?
+hate	v	몹시 싫어하다	I hate cold weather.	나는 추운 날씨가 정말 싫다.
+October	n	10월	Halloween is in October.	핼러윈은 10월에 있다.
+send	v	보내다	I'll send you a message.	내가 너에게 메시지 보낼게.
+August	n	8월	It is very hot in August.	8월에는 아주 덥다.
+dog	n	개	My dog likes to run.	우리 개는 달리기를 좋아한다.
+November	n	11월	It gets cold in November.	11월에는 추워진다.
+oil	n	기름	Fry the eggs in oil.	달걀을 기름에 부쳐라.
+enjoy	v	즐기다	Did you enjoy the party?	파티 즐거웠니?
+January	n	1월	The new year begins in January.	새해는 1월에 시작된다.
+kill	v	죽이다	The cat killed a mouse.	고양이가 쥐를 죽였다.
+poor	adj	가난한; 불쌍한; 서투른	He was born into a poor family.	그는 가난한 집에서 태어났다.
+cover	v,n	덮다; 덮개, 표지	Snow covered the whole town.	눈이 온 마을을 덮었다.
+door	n	문	Someone is knocking on the door.	누군가 문을 두드리고 있다.
+hair	n	머리카락, 털	She has long hair.	그녀는 머리가 길다.
+lose	v	잃다; 지다	Our team lost the game.	우리 팀이 경기에서 졌다.
+pick	v	고르다; (꽃·과일을) 따다	Pick one card.	카드 한 장을 골라.
+sign	n,v	표지판; 신호; 서명하다	Read the sign carefully.	표지판을 잘 읽어라.
+walk	v,n	걷다; 산책시키다; 걷기, 산책	I walk to school every day.	나는 매일 학교에 걸어간다.
+bed	n	침대	I go to bed at ten.	나는 10시에 잠자리에 든다.
+daughter	n	딸	They have two daughters.	그들에게는 딸이 둘 있다.
+December	n	12월	Christmas is in December.	크리스마스는 12월에 있다.
+die	v	죽다	Flowers die without water.	꽃은 물이 없으면 죽는다.
+difficult	adj	어려운	This math problem is difficult.	이 수학 문제는 어렵다.
+hospital	n	병원	My grandmother is in the hospital.	우리 할머니는 병원에 입원해 계신다.
+paper	n	종이	Write your name on the paper.	종이에 네 이름을 써라.
+earth	n	지구; 땅	The earth goes around the sun.	지구는 태양 주위를 돈다.
+forget	v	잊다	Don't forget my birthday.	내 생일 잊지 마.
+listen	v	(귀 기울여) 듣다	Listen to your teacher.	선생님 말씀을 잘 들어라.
+practice	v,n	연습하다; 연습	I practice the piano every day.	나는 매일 피아노를 연습한다.
+sea	n	바다	I like swimming in the sea.	나는 바다에서 수영하는 걸 좋아한다.
+base	n	기초, 바탕; (야구) 베이스	The house has a strong base.	그 집은 기초가 튼튼하다.
+below	prep	~ 아래에	Write your name below the line.	선 아래에 이름을 써라.
+deep	adj	깊은	The lake is very deep.	그 호수는 아주 깊다.
+pass	v	지나가다; 건네주다; 합격하다	Please pass me the salt.	소금 좀 건네주세요.
+sleep	v,n	자다; 잠	I sleep eight hours a day.	나는 하루에 여덟 시간 잔다.
+table	n	탁자, 식탁; 표	Put the dishes on the table.	식탁에 접시를 놓아라.
+ball	n	공	Throw the ball to me.	나한테 공을 던져.
+box	n	상자	What is in the box?	상자 안에 뭐가 들어 있니?
+build	v	짓다, 세우다	They are building a new school.	그들은 새 학교를 짓고 있다.
+card	n	카드	I wrote a birthday card for her.	나는 그녀에게 생일 카드를 썼다.
+dark	adj	어두운	It gets dark early in winter.	겨울에는 일찍 어두워진다.
+living room	n	거실	We watch TV in the living room.	우리는 거실에서 텔레비전을 본다.
+note	n,v	메모, 쪽지; 필기; 주목하다	I took notes in class.	나는 수업 시간에 필기를 했다.
+piece	n	조각, 한 개	Can I have a piece of cake?	케이크 한 조각 먹어도 돼?
+straight	adj,adv	곧은, 똑바른; 똑바로	Go straight two blocks.	두 블록 직진하세요.
+visit	v,n	방문하다; 방문	We visited our grandparents last weekend.	우리는 지난 주말에 조부모님 댁을 방문했다.
+wall	n	벽	There is a clock on the wall.	벽에 시계가 걸려 있다.
+February	n	2월	February is the shortest month.	2월은 가장 짧은 달이다.
+river	n	강	The river is very long.	그 강은 아주 길다.
+rock	n	바위, 돌; 록 음악	He sat on a big rock.	그는 큰 바위 위에 앉았다.
+shall	aux	~할까요?	Shall we dance?	우리 춤출까요?
+speak	v	말하다	Can you speak English?	너 영어 할 줄 아니?
+tonight	n,adv	오늘 밤	What are you doing tonight?	너 오늘 밤에 뭐 해?
+write	v	쓰다	Write your name here.	여기에 네 이름을 써라.
+album	n	앨범, 사진첩	This album has my baby pictures.	이 앨범에는 내 아기 때 사진이 있다.
+cold	adj,n	추운, 차가운; 감기	I have a bad cold.	나는 심한 감기에 걸렸다.
+eye	n	눈	She has big brown eyes.	그녀는 크고 갈색인 눈을 가졌다.
+funny	adj	웃기는, 재미있는	He told us a funny story.	그는 우리에게 웃긴 이야기를 해 주었다.
+peace	n	평화	We hope for world peace.	우리는 세계 평화를 바란다.
+store	n	가게, 상점	I bought milk at the store.	나는 가게에서 우유를 샀다.
+student	n	학생	I am a middle school student.	나는 중학생이다.
+tomorrow	n,adv	내일	See you tomorrow.	내일 봐.
+brown	adj,n	갈색의; 갈색	She has a brown dog.	그녀는 갈색 개를 기른다.
+capital	n	수도; 대문자	Seoul is the capital of Korea.	서울은 한국의 수도다.
+gas	n	가스; 휘발유	Turn off the gas after cooking.	요리 후에는 가스를 잠가라.
+island	n	섬	Jeju is a beautiful island.	제주는 아름다운 섬이다.	ˈaɪlənd
+radio	n	라디오	I listen to the radio in the car.	나는 차 안에서 라디오를 듣는다.
+station	n	역, 정거장	Where is the subway station?	지하철역이 어디예요?
+cross	v,n	건너다; 십자가	Look both ways before you cross the road.	길을 건너기 전에 양쪽을 살펴라.
+husband	n	남편	Her husband is a teacher.	그녀의 남편은 교사다.
+ice	n	얼음	Put some ice in my drink.	내 음료에 얼음 좀 넣어 줘.
+interesting	adj	흥미로운, 재미있는	This book is very interesting.	이 책은 아주 재미있다.
+join	v	가입하다; 함께하다	Can I join you?	나도 같이 해도 될까?
+speed	n	속도	The car was going at high speed.	그 차는 빠른 속도로 달리고 있었다.
+travel	v,n	여행하다; 여행	I want to travel around the world.	나는 세계 일주 여행을 하고 싶다.
+drop	v,n	떨어뜨리다, 떨어지다; 방울	I dropped my phone on the floor.	나는 휴대폰을 바닥에 떨어뜨렸다.
+fair	adj,n	공평한; 박람회	That's not fair!	그건 불공평해!
+kid	n,v	아이; 농담하다	The kids are playing outside.	아이들이 밖에서 놀고 있다.
+welcome	v,adj,int	환영하다; 환영받는; 어서 오세요	Welcome to our school!	우리 학교에 온 걸 환영해!
+minute	n	(시간 단위의) 분; 잠깐	Wait a minute, please.	잠깐만 기다려 주세요.	ˈmɪnɪt
+quick	adj	빠른	He is a quick learner.	그는 배우는 게 빠르다.
+sell	v	팔다	They sell fresh fruit at that store.	저 가게에서는 신선한 과일을 판다.
+clean	adj,v	깨끗한; 청소하다	Clean your room, please.	방 좀 청소해라.
+computer	n	컴퓨터	I use the computer to do my homework.	나는 숙제하려고 컴퓨터를 쓴다.
+favorite	adj	가장 좋아하는	What's your favorite food?	네가 가장 좋아하는 음식은 뭐야?
+spend	v	(돈을) 쓰다; (시간을) 보내다	I spent all my money on games.	나는 게임에 돈을 다 썼다.
+sun	n	해, 태양	The sun is shining.	해가 빛나고 있다.
+Friday	n	금요일	We have a test on Friday.	우리는 금요일에 시험이 있다.
+heavy	adj	무거운	This box is too heavy for me.	이 상자는 나에게 너무 무겁다.
+subject	n	과목; 주제	What is your favorite subject?	네가 가장 좋아하는 과목이 뭐야?	ˈsʌbdʒɪkt
+train	n,v	기차; 훈련하다	We went to Busan by train.	우리는 기차를 타고 부산에 갔다.
+wide	adj	넓은	The river is very wide.	그 강은 아주 넓다.
+dad	n	아빠	My dad is a police officer.	우리 아빠는 경찰관이시다.
+hotel	n	호텔	We stayed at a hotel near the beach.	우리는 해변 근처 호텔에 묵었다.
+lady	n	숙녀, 여성	The lady in the red hat is my teacher.	빨간 모자를 쓴 여자분이 우리 선생님이다.
+letter	n	편지; 글자	I wrote a letter to my grandma.	나는 할머니께 편지를 썼다.
+sister	n	언니, 누나, 여동생	My sister is two years older than me.	우리 언니는 나보다 두 살 많다.
+floor	n	바닥; 층	The book fell on the floor.	책이 바닥에 떨어졌다.
+hurt	v	다치게 하다; 아프다	My leg hurts.	다리가 아프다.
+stupid	adj	어리석은, 바보 같은	It was a stupid mistake.	그건 어리석은 실수였다.
+dance	v,n	춤추다; 춤	Let's dance together.	같이 춤추자.
+ship	n	배	The ship is sailing across the sea.	배가 바다를 가로질러 항해하고 있다.
+weekend	n	주말	What did you do on the weekend?	주말에 뭐 했니?
+wonder	v,n	궁금하다; 놀라움, 경이	I wonder where he is.	그가 어디 있는지 궁금하다.
+band	n	밴드, 악단	He plays the drums in a band.	그는 밴드에서 드럼을 친다.
+beach	n	해변	We played on the beach all day.	우리는 하루 종일 해변에서 놀았다.
+spring	n	봄; 샘; 용수철	Flowers bloom in spring.	봄에는 꽃이 핀다.
+Sunday	n	일요일	I usually sleep late on Sunday.	나는 일요일에는 보통 늦잠을 잔다.
+wear	v	입다, 쓰다, 신다	She is wearing glasses.	그녀는 안경을 쓰고 있다.
+address	n	주소; 연설	Please write your address here.	여기에 주소를 써 주세요.	ˈædres
+color	n	색, 색깔	What color do you like?	너는 무슨 색을 좋아하니?
+dream	n,v	꿈; 꿈꾸다	My dream is to be a singer.	내 꿈은 가수가 되는 것이다.
+finish	v	끝내다, 마치다	Did you finish your homework?	숙제 다 끝냈니?
+luck	n	운, 행운	Good luck on your test!	시험 잘 봐! (행운을 빌어!)
+rich	adj	부유한, 부자인; 풍부한	He became rich.	그는 부자가 되었다.
+sweet	adj	달콤한, 단; 다정한	This cake is too sweet.	이 케이크는 너무 달다.
+touch	v,n	만지다; 감동시키다; 촉감	Don't touch the paintings.	그림을 만지지 마시오.
+yesterday	n,adv	어제	I was sick yesterday.	나는 어제 아팠다.
+doctor	n	의사	You should see a doctor.	너는 병원에 가 봐야 해.
+drink	v,n	마시다; 음료	Drink a lot of water.	물을 많이 마셔라.
+fish	n,v	물고기; 낚시하다	We fished in the river.	우리는 강에서 낚시를 했다.
+glad	adj	기쁜	I'm glad to meet you.	만나서 반가워.
+grow	v	자라다; 기르다	Plants need water to grow.	식물이 자라려면 물이 필요하다.
+sit	v	앉다	Please sit down.	앉으세요.
+trip	n	여행	We went on a trip to Gyeongju.	우리는 경주로 여행을 갔다.
+captain	n	선장; 주장	He is the captain of our soccer team.	그는 우리 축구팀의 주장이다.
+carry	v	나르다, 들고 다니다	Can you help me carry this box?	이 상자 나르는 것 좀 도와줄래?
+plant	n,v	식물; 심다	We planted trees on the hill.	우리는 언덕에 나무를 심었다.
+winter	n	겨울	It snows a lot in winter.	겨울에는 눈이 많이 온다.
+shop	n,v	가게; 쇼핑하다	Let's go shopping.	쇼핑하러 가자.
+sick	adj	아픈	I was sick yesterday.	나는 어제 아팠다.
+teacher	n	선생님, 교사	Our English teacher is very kind.	우리 영어 선생님은 아주 친절하시다.
+camera	n	카메라, 사진기	He takes pictures with his camera.	그는 카메라로 사진을 찍는다.
+catch	v	잡다; (병에) 걸리다	I caught a big fish.	나는 큰 물고기를 잡았다.
+foot	n	발	My foot hurts.	발이 아프다.
+hall	n	홀, 강당; 복도	The concert is in the school hall.	음악회는 학교 강당에서 열린다.
+Saturday	n	토요일	We don't go to school on Saturday.	우리는 토요일에 학교에 가지 않는다.
+weather	n	날씨	How's the weather today?	오늘 날씨 어때?
+coffee	n	커피	My mom drinks coffee every morning.	우리 엄마는 매일 아침 커피를 드신다.
+evening	n	저녁	I watch TV in the evening.	나는 저녁에 텔레비전을 본다.
+library	n	도서관	I borrowed this book from the library.	나는 이 책을 도서관에서 빌렸다.
+queen	n	여왕	The queen lived in a palace.	그 여왕은 궁전에서 살았다.
+fat	adj	뚱뚱한, 살찐	My cat is getting fat.	우리 고양이가 살이 찌고 있다.
+glass	n	유리; 유리잔	I drank a glass of milk.	나는 우유 한 잔을 마셨다.
+ride	v,n	타다; 타기	Can you ride a bike?	너 자전거 탈 줄 아니?
+slow	adj	느린	The bus is very slow today.	오늘은 버스가 아주 느리다.
+tree	n	나무	There is a tall tree in our garden.	우리 정원에는 키 큰 나무가 있다.
+wonderful	adj	멋진, 훌륭한	We had a wonderful time.	우리는 멋진 시간을 보냈다.
+airport	n	공항	We arrived at the airport early.	우리는 공항에 일찍 도착했다.
+begin	v	시작하다	The movie begins at three.	영화는 3시에 시작한다.
+engine	n	엔진	The car's engine is making a strange noise.	그 차의 엔진에서 이상한 소리가 난다.
+famous	adj	유명한	He is a famous singer.	그는 유명한 가수다.
+lie	v,n	눕다; 거짓말하다; 거짓말	Don't tell a lie.	거짓말하지 마.
+sad	adj	슬픈	I felt sad when my dog died.	우리 개가 죽었을 때 나는 슬펐다.
+square	n,adj	정사각형; 광장; 정사각형의	Draw a square on the board.	칠판에 정사각형을 그려라.
+twice	adv	두 번; 두 배로	I brush my teeth twice a day.	나는 하루에 두 번 이를 닦는다.
+wind	n	바람	The wind is very strong today.	오늘은 바람이 아주 세다.	wɪnd
+worry	v,n	걱정하다; 걱정	Don't worry about it.	그것에 대해 걱정하지 마.
+bus	n	버스	I take the bus to school.	나는 버스를 타고 학교에 간다.
+count	v	(수를) 세다	Count from one to ten.	1부터 10까지 세어 봐.
+fresh	adj	신선한	Fresh fruit is good for you.	신선한 과일은 몸에 좋다.
+lake	n	호수	We swam in the lake.	우리는 호수에서 수영했다.
+mouth	n	입	Don't talk with your mouth full.	입에 음식을 가득 넣고 말하지 마.
+score	n,v	점수, 득점; 득점하다	I got a good score on the test.	나는 시험에서 좋은 점수를 받았다.
+smart	adj	똑똑한, 영리한	Dolphins are smart animals.	돌고래는 영리한 동물이다.
+throw	v	던지다	Don't throw trash on the street.	길에 쓰레기를 버리지 마라.
+hill	n	언덕	There is a small house on the hill.	언덕 위에 작은 집이 있다.
+pull	v	당기다, 끌다	Pull the door to open it.	문을 열려면 당기세요.
+push	v	밀다; 누르다	Push the button.	버튼을 눌러라.
+rose	n	장미	He gave her a red rose.	그는 그녀에게 빨간 장미를 주었다.
+seat	n	자리, 좌석	Is this seat taken?	이 자리 주인 있나요?
+village	n	마을	My grandparents live in a small village.	우리 조부모님은 작은 마을에 사신다.
+animal	n	동물	What is your favorite animal?	네가 가장 좋아하는 동물은 뭐야?
+draw	v	(그림을) 그리다; 끌다	She draws pictures very well.	그녀는 그림을 아주 잘 그린다.
+ring	n,v	반지; (전화·종이) 울리다	The phone is ringing.	전화가 울리고 있다.
+silver	n,adj	은; 은색의	She won a silver medal.	그녀는 은메달을 땄다.
+waste	v,n	낭비하다; 낭비; 쓰레기	Don't waste your time.	시간을 낭비하지 마라.
+artist	n	화가, 예술가	The artist painted a beautiful picture.	그 화가는 아름다운 그림을 그렸다.
+Monday	n	월요일	I have a piano lesson on Monday.	나는 월요일에 피아노 수업이 있다.
+stone	n	돌	He threw a stone into the lake.	그는 호수에 돌을 던졌다.
+window	n	창문	Please open the window.	창문 좀 열어 주세요.
+bag	n	가방	My bag is too heavy.	내 가방은 너무 무겁다.
+camp	n,v	야영(지), 캠프; 야영하다	We camped by the lake.	우리는 호숫가에서 야영했다.
+handle	n,v	손잡이; 다루다, 처리하다	Hold the cup by the handle.	컵 손잡이를 잡아라.
+television	n	텔레비전	I don't watch much television.	나는 텔레비전을 많이 보지 않는다.
+till	prep,conj	~까지	I waited for him till five.	나는 5시까지 그를 기다렸다.
+cat	n	고양이	Our cat sleeps all day.	우리 고양이는 하루 종일 잔다.
+dinner	n	저녁 식사	We have dinner at seven.	우리는 7시에 저녁을 먹는다.
+shut	v	닫다	Shut the window. It's cold.	창문 닫아. 추워.
+wood	n	나무, 목재; 숲	This table is made of wood.	이 탁자는 나무로 만들어졌다.
+bridge	n	다리	There is a long bridge over the river.	강 위에 긴 다리가 있다.
+copy	v,n	복사하다, 베끼다; 복사본	Don't copy your friend's homework.	친구 숙제를 베끼지 마라.
+garden	n	정원	My grandma grows vegetables in her garden.	할머니는 정원에서 채소를 기르신다.
+apple	n	사과	I eat an apple every morning.	나는 매일 아침 사과를 하나 먹는다.
+birthday	n	생일	Happy birthday to you!	생일 축하해!
+dress	n,v	원피스, 드레스; 옷을 입다	She is wearing a pink dress.	그녀는 분홍색 원피스를 입고 있다.
+horse	n	말	He can ride a horse.	그는 말을 탈 수 있다.
+map	n	지도	Let's look at the map.	지도를 보자.
+stick	n,v	막대기; 붙이다	The dog is carrying a stick.	개가 막대기를 물고 다닌다.
+wake	v	깨다, 깨우다	Please wake me up at seven.	7시에 나를 깨워 줘.
+busy	adj	바쁜	I'm busy with homework today.	나는 오늘 숙제 때문에 바쁘다.
+corner	n	모퉁이, 구석	Turn left at the corner.	모퉁이에서 왼쪽으로 돌아라.
+driver	n	운전사, 운전자	The bus driver is very kind.	그 버스 기사님은 아주 친절하시다.
+farm	n	농장	My grandparents live on a farm.	우리 조부모님은 농장에 사신다.
+fix	v	고치다	Can you fix my bike?	내 자전거 좀 고쳐 줄 수 있어?
+fly	v,n	날다; 비행기를 타다; 파리	Birds fly south in winter.	새들은 겨울에 남쪽으로 날아간다.
+roll	v,n	구르다, 굴리다; 두루마리	The ball rolled down the hill.	공이 언덕 아래로 굴러갔다.
+surprise	n,v	놀라움, 뜻밖의 일; 놀라게 하다	We planned a surprise party for her.	우리는 그녀를 위해 깜짝 파티를 계획했다.
+dry	adj,v	마른, 건조한; 말리다	Dry your hair before you go out.	나가기 전에 머리를 말려라.
+arm	n	팔	He broke his arm last week.	그는 지난주에 팔이 부러졌다.
+excellent	adj	훌륭한, 뛰어난	You did an excellent job!	정말 훌륭하게 해냈구나!
+mountain	n	산	We climbed a high mountain.	우리는 높은 산에 올랐다.
+shoot	v	쏘다; 슛하다	He shot the ball into the basket.	그는 공을 바스켓 안으로 슛했다.
+sport	n	운동, 스포츠	What sport do you like?	너는 무슨 운동을 좋아하니?
+taste	v,n	맛이 나다; 맛보다; 맛	This soup tastes great.	이 국 정말 맛있다.
+tea	n	차	Would you like some tea?	차 좀 드실래요?
+afternoon	n	오후	I have a piano lesson this afternoon.	나는 오늘 오후에 피아노 수업이 있다.
+clothes	n	옷	I need new clothes for summer.	나는 여름옷이 새로 필요하다.
+ill	adj	아픈, 병든	She was ill for a week.	그녀는 일주일 동안 아팠다.
+kick	v	(발로) 차다	He kicked the ball into the goal.	그는 공을 차서 골에 넣었다.
+pair	n	한 쌍, 한 켤레	I need a new pair of shoes.	나는 새 신발 한 켤레가 필요하다.
+plane	n	비행기	We went to Jeju by plane.	우리는 비행기를 타고 제주에 갔다.
+shape	n	모양, 형태	The cookies are in the shape of stars.	그 쿠키들은 별 모양이다.
+sky	n	하늘	The sky is clear today.	오늘은 하늘이 맑다.
+bear	n	곰	A bear is sleeping in the cave.	곰 한 마리가 동굴에서 자고 있다.
+boat	n	배, 보트	We went fishing in a small boat.	우리는 작은 배를 타고 낚시하러 갔다.
+cheap	adj	값이 싼	This shirt is cheap but nice.	이 셔츠는 싸지만 멋지다.
+hundred	num	100, 백	There are a hundred students in the hall.	강당에 학생이 100명 있다.
+museum	n	박물관, 미술관	We visited the museum on a field trip.	우리는 현장 학습으로 박물관에 갔다.
+rain	n,v	비; 비가 오다	It's raining outside.	밖에 비가 오고 있다.
+tired	adj	피곤한; 싫증 난	I'm tired after the long walk.	오래 걸었더니 피곤하다.
+warm	adj	따뜻한	It's warm today.	오늘은 따뜻하다.
+afraid	adj	두려워하는, 무서워하는	I'm afraid of big dogs.	나는 큰 개가 무섭다.
+forest	n	숲	Many animals live in the forest.	많은 동물이 숲에 산다.
+moon	n	달	The moon is bright tonight.	오늘 밤에는 달이 밝다.
+chair	n	의자	Please sit on the chair.	의자에 앉으세요.
+expensive	adj	비싼	This watch is too expensive.	이 시계는 너무 비싸다.
+jump	v	뛰다, 뛰어오르다	The cat jumped onto the table.	고양이가 탁자 위로 뛰어올랐다.
+writer	n	작가	She is a famous writer.	그녀는 유명한 작가다.
+yellow	adj,n	노란; 노란색	Bananas are yellow.	바나나는 노랗다.
+exercise	n,v	운동; 연습 문제; 운동하다	I exercise every morning.	나는 매일 아침 운동한다.
+restaurant	n	식당, 음식점	Let's have dinner at a restaurant.	식당에서 저녁 먹자.
+soft	adj	부드러운	This pillow is very soft.	이 베개는 아주 부드럽다.
+sugar	n	설탕	Don't put too much sugar in your tea.	차에 설탕을 너무 많이 넣지 마.
+pool	n	수영장; 웅덩이	We swam in the pool.	우리는 수영장에서 수영했다.
+smoke	n,v	연기; 담배를 피우다	There is smoke coming from the kitchen.	부엌에서 연기가 나오고 있다.
+teach	v	가르치다	She teaches English at a middle school.	그녀는 중학교에서 영어를 가르친다.
+angry	adj	화난	Mom was angry because I was late.	내가 늦어서 엄마가 화가 나셨다.
+fox	n	여우	The fox is a clever animal.	여우는 영리한 동물이다.
+hole	n	구멍	There is a hole in my sock.	내 양말에 구멍이 났다.
+holiday	n	휴일, 공휴일	Tomorrow is a holiday.	내일은 휴일이다.
+laugh	v	(소리 내어) 웃다	Everyone laughed at his joke.	모두가 그의 농담에 웃었다.
+leg	n	다리	A spider has eight legs.	거미는 다리가 여덟 개다.
+lunch	n	점심 식사	What's for lunch today?	오늘 점심 뭐야?
+milk	n	우유	I drink milk every morning.	나는 매일 아침 우유를 마신다.
+snow	n,v	눈; 눈이 오다	It snowed a lot last night.	어젯밤에 눈이 많이 왔다.
+storm	n	폭풍	The storm broke many trees.	폭풍에 나무가 많이 부러졌다.
+strike	v	치다, 때리다; 파업하다	The clock struck twelve.	시계가 12시를 쳤다.
+weak	adj	약한	He felt weak after being sick.	그는 아프고 나서 기운이 없었다.
+actor	n	배우	My brother wants to be an actor.	우리 형은 배우가 되고 싶어 한다.
+apartment	n	아파트	We live in an apartment.	우리는 아파트에 산다.
+cook	v,n	요리하다; 요리사	My dad cooks dinner on weekends.	아빠는 주말에 저녁을 요리하신다.
+cute	adj	귀여운	What a cute puppy!	정말 귀여운 강아지구나!
+kitchen	n	부엌	Mom is cooking in the kitchen.	엄마는 부엌에서 요리하고 계신다.
+quiet	adj	조용한	Please be quiet in the library.	도서관에서는 조용히 해 주세요.
+fill	v	채우다	Fill the glass with water.	잔에 물을 채워라.
+friendly	adj	친절한, 다정한	Our neighbors are very friendly.	우리 이웃들은 아주 친절하다.
+smile	v,n	미소 짓다; 미소	She smiled at me.	그녀는 나를 보고 미소 지었다.
+strange	adj	이상한; 낯선	I heard a strange sound.	나는 이상한 소리를 들었다.
+thousand	num	1,000, 천	The ticket costs ten thousand won.	표는 만 원이다.
+truck	n	트럭	A big truck is coming.	큰 트럭이 오고 있다.
+bird	n	새	A bird is singing in the tree.	새 한 마리가 나무에서 노래하고 있다.
+bowl	n	(우묵한) 그릇, 사발	She ate a bowl of rice.	그녀는 밥 한 그릇을 먹었다.
+chicken	n	닭; 닭고기	We had fried chicken for dinner.	우리는 저녁으로 프라이드치킨을 먹었다.
+meat	n	고기	I don't eat much meat.	나는 고기를 많이 먹지 않는다.
+neck	n	목	A giraffe has a long neck.	기린은 목이 길다.
+shirt	n	셔츠	He is wearing a white shirt.	그는 흰 셔츠를 입고 있다.
+Tuesday	n	화요일	I have swimming class on Tuesday.	나는 화요일에 수영 수업이 있다.
+zero	num	0, 영	The temperature dropped to zero.	기온이 0도로 떨어졌다.
+cream	n	크림	I put cream in my coffee.	나는 커피에 크림을 넣는다.
+orange	n,adj	오렌지; 주황색(의)	I'd like some orange juice.	오렌지 주스 좀 주세요.
+Thursday	n	목요일	We have P.E. class on Thursday.	우리는 목요일에 체육 수업이 있다.
+usual	adj	평소의, 보통의	He came home later than usual.	그는 평소보다 늦게 집에 왔다.
+breakfast	n	아침 식사	What did you have for breakfast?	아침으로 뭐 먹었니?
+bright	adj	밝은; 똑똑한	The room is bright and clean.	그 방은 밝고 깨끗하다.
+ticket	n	표, 입장권	I bought two movie tickets.	나는 영화표 두 장을 샀다.
+wing	n	날개	The bird has broken its wing.	그 새는 날개가 부러졌다.
+switch	n,v	스위치; 바꾸다	Where is the light switch?	전등 스위치가 어디 있니?
+bell	n	종, 벨	The school bell rang.	학교 종이 울렸다.
+blow	v	(바람이) 불다; (입으로) 불다	The wind is blowing hard.	바람이 세게 불고 있다.
+cry	v	울다; 외치다	The baby cried all night.	아기가 밤새 울었다.
+danger	n	위험	The sign says "Danger!"	표지판에 "위험!"이라고 쓰여 있다.
+dollar	n	달러	This T-shirt is ten dollars.	이 티셔츠는 10달러다.
+empty	adj	빈, 비어 있는	The box is empty.	그 상자는 비어 있다.
+Wednesday	n	수요일	The test is on Wednesday.	시험은 수요일에 있다.
+flag	n	깃발	The Korean flag is called Taegeukgi.	한국 국기는 태극기라고 불린다.
+bottle	n	병	I need a bottle of water.	물 한 병이 필요하다.
+cheese	n	치즈	I like pizza with lots of cheese.	나는 치즈가 많이 든 피자를 좋아한다.
+fruit	n	과일	What fruit do you like best?	너는 무슨 과일을 가장 좋아하니?
+parent	n	부모(중 한 사람)	My parents are teachers.	우리 부모님은 선생님이시다.
+basketball	n	농구	He is tall, so he is good at basketball.	그는 키가 커서 농구를 잘한다.
+button	n	단추, 버튼	Press the red button to start.	시작하려면 빨간 버튼을 눌러라.
+excuse	v,n	용서하다; 변명	Excuse me, where is the station?	실례합니다, 역이 어디예요?	ɪkˈskjuz
+circle	n	원, 동그라미	Draw a circle on the paper.	종이에 동그라미를 그려라.
+dirty	adj	더러운	Your shoes are dirty.	네 신발이 더럽다.
+noise	n	소음, 시끄러운 소리	Don't make noise in the library.	도서관에서 떠들지 마라.
+rice	n	쌀, 밥	Koreans eat rice every day.	한국인은 매일 밥을 먹는다.
+roof	n	지붕	There is a cat on the roof.	지붕 위에 고양이가 있다.
+baseball	n	야구	We play baseball after school.	우리는 방과 후에 야구를 한다.
+bathroom	n	욕실, 화장실	Where is the bathroom?	화장실이 어디예요?
+exciting	adj	신나는, 흥미진진한	The soccer game was very exciting.	그 축구 경기는 아주 흥미진진했다.
+hide	v	숨다, 숨기다	The cat hid under the bed.	고양이가 침대 밑에 숨었다.
+print	v	인쇄하다, 출력하다	Please print this page.	이 페이지 좀 출력해 주세요.
+sight	n	시력; 광경	The sunset was a beautiful sight.	해 질 녘 풍경은 아름다운 광경이었다.
+sing	v	노래하다	She sings very well.	그녀는 노래를 아주 잘한다.
+wet	adj	젖은	My shoes got wet in the rain.	비에 내 신발이 젖었다.
+burn	v	타다, 태우다; 데다	I burned my finger while cooking.	나는 요리하다가 손가락을 데었다.
+cake	n	케이크	We made a cake for Dad's birthday.	우리는 아빠 생신에 케이크를 만들었다.
+hat	n	(테두리가 있는) 모자	She is wearing a big hat.	그녀는 큰 모자를 쓰고 있다.
+loud	adj	(소리가) 큰, 시끄러운	The music is too loud.	음악 소리가 너무 크다.
+paint	v,n	칠하다, 그리다; 페인트	We painted the wall white.	우리는 벽을 하얗게 칠했다.
+pilot	n	조종사	He wants to be a pilot.	그는 비행기 조종사가 되고 싶어 한다.
+pink	adj,n	분홍색의; 분홍색	She likes pink.	그녀는 분홍색을 좋아한다.
+singer	n	가수	He is my favorite singer.	그는 내가 가장 좋아하는 가수다.
+steam	n	증기, 김	Steam is coming out of the pot.	냄비에서 김이 나오고 있다.
+tall	adj	키가 큰, 높은	My brother is very tall.	우리 형은 키가 아주 크다.
+cap	n	(챙 있는) 모자	He always wears a baseball cap.	그는 항상 야구 모자를 쓴다.
+nose	n	코	An elephant has a long nose.	코끼리는 코가 길다.
+tie	n,v	넥타이; 묶다	Dad is wearing a blue tie.	아빠는 파란 넥타이를 매고 계신다.
+bread	n	빵	I had bread and milk for breakfast.	나는 아침으로 빵과 우유를 먹었다.
+shoulder	n	어깨	He carried his son on his shoulders.	그는 아들을 어깨에 태웠다.
+shower	n	샤워; 소나기	I take a shower every morning.	나는 매일 아침 샤워를 한다.
+chocolate	n	초콜릿	She gave me a box of chocolates.	그녀는 나에게 초콜릿 한 상자를 주었다.
+repeat	v	반복하다, 따라 말하다	Listen and repeat after me.	듣고 나를 따라 말해 보세요.
+smell	v,n	냄새가 나다; 냄새 맡다; 냄새	This flower smells good.	이 꽃은 좋은 냄새가 난다.
+finger	n	손가락	I cut my finger with a knife.	나는 칼에 손가락을 베었다.
+guitar	n	기타	He plays the guitar very well.	그는 기타를 아주 잘 친다.
+pants	n	바지	These pants are too long for me.	이 바지는 나에게 너무 길다.
+pocket	n	주머니	I put my phone in my pocket.	나는 휴대폰을 주머니에 넣었다.
+soccer	n	축구	We play soccer every Friday.	우리는 금요일마다 축구를 한다.
+gate	n	문, 대문	Wait for me at the school gate.	학교 정문에서 나를 기다려.
+lesson	n	수업, 교습; 교훈	I take swimming lessons.	나는 수영 강습을 받는다.
+mirror	n	거울	She looked at herself in the mirror.	그녀는 거울에 비친 자신을 보았다.
+thin	adj	얇은; 마른	She is tall and thin.	그녀는 키가 크고 말랐다.
+bedroom	n	침실	My bedroom is on the second floor.	내 침실은 2층에 있다.
+cloud	n	구름	There are no clouds in the sky.	하늘에 구름이 한 점도 없다.
+egg	n	달걀, 알	I had two eggs for breakfast.	나는 아침으로 달걀 두 개를 먹었다.
+thick	adj	두꺼운; 진한	This book is very thick.	이 책은 아주 두껍다.
+wash	v	씻다, 빨다	Wash your hands before you eat.	먹기 전에 손을 씻어라.
+gray	adj,n	회색의; 회색	The sky is gray. It's going to rain.	하늘이 회색이다. 비가 오겠다.
+hungry	adj	배고픈	I'm hungry. Let's eat something.	배고파. 뭐 좀 먹자.
+math	n	수학	Math is my favorite subject.	수학은 내가 가장 좋아하는 과목이다.
+temple	n	절, 사원	We visited an old temple.	우리는 오래된 절을 방문했다.
+uncle	n	삼촌, 외삼촌, 고모부, 이모부	My uncle lives in Canada.	우리 삼촌은 캐나다에 사신다.
+bath	n	목욕	I take a bath every evening.	나는 매일 저녁 목욕을 한다.
+sand	n	모래	Children are playing in the sand.	아이들이 모래 놀이를 하고 있다.
+tape	n	테이프	Fix the paper with tape.	테이프로 종이를 붙여라.
+clock	n	(벽에 거는) 시계	The clock on the wall is slow.	벽에 걸린 시계가 느리다.
+desk	n	책상	My desk is next to the window.	내 책상은 창문 옆에 있다.
+ear	n	귀	Rabbits have long ears.	토끼는 귀가 길다.
+pizza	n	피자	Let's order a pizza.	피자 시키자.
+flower	n	꽃	She gave me some flowers.	그녀는 나에게 꽃을 주었다.
+stomach	n	배, 위	I have a stomachache.	나는 배가 아프다.	ˈstʌmək
+ugly	adj	못생긴, 보기 싫은	The ugly duckling became a beautiful swan.	미운 오리 새끼는 아름다운 백조가 되었다.
+cousin	n	사촌	My cousin is the same age as me.	내 사촌은 나와 나이가 같다.
+knife	n	칼	Be careful with the knife.	칼 조심해.
+telephone	n	전화(기)	The telephone is ringing.	전화가 울리고 있다.
+butter	n	버터	Put some butter on the bread.	빵에 버터를 좀 발라라.
+marry	v	결혼하다	My aunt married a doctor.	우리 이모는 의사와 결혼하셨다.
+nurse	n	간호사	The nurse gave me some medicine.	간호사가 나에게 약을 주었다.
+sheet	n	(종이) 한 장; 시트	Give me a sheet of paper.	종이 한 장 줘.
+vacation	n	방학, 휴가	What did you do during summer vacation?	여름 방학 동안 뭐 했니?
+bench	n	벤치, 긴 의자	We sat on a bench in the park.	우리는 공원 벤치에 앉았다.
+medal	n	메달	He won a gold medal.	그는 금메달을 땄다.
+arrive	v	도착하다	The bus will arrive soon.	버스가 곧 도착할 것이다.
+comic book	n	만화책	He reads comic books in his free time.	그는 쉬는 시간에 만화책을 읽는다.
+grass	n	풀, 잔디	Keep off the grass.	잔디밭에 들어가지 마시오.
+pen	n	펜	Can I use your pen?	네 펜 좀 써도 돼?
+introduce	v	소개하다	Let me introduce my friend.	내 친구를 소개할게.
+spell	v	철자를 말하다(쓰다)	How do you spell your name?	네 이름 철자가 어떻게 돼?
+coat	n	외투, 코트	Wear your coat. It's cold outside.	코트 입어. 밖이 추워.
+juice	n	주스	I'd like a glass of orange juice.	오렌지 주스 한 잔 주세요.
+knock	v	노크하다, 두드리다	Please knock before you come in.	들어오기 전에 노크해 주세요.
+tennis	n	테니스	Do you play tennis?	너 테니스 치니?
+delicious	adj	맛있는	This soup is delicious.	이 수프 맛있다.
+glasses	n	안경	I wear glasses to read.	나는 책을 읽을 때 안경을 쓴다.
+swing	n,v	그네; 흔들다	The children are playing on the swings.	아이들이 그네를 타며 놀고 있다.
+knee	n	무릎	I hurt my knee playing soccer.	나는 축구를 하다가 무릎을 다쳤다.
+jacket	n	재킷, 웃옷	Take your jacket. It's windy.	재킷 챙겨. 바람이 불어.
+purple	adj,n	보라색의; 보라색	She painted the room purple.	그녀는 방을 보라색으로 칠했다.
+mouse	n	쥐; (컴퓨터) 마우스	The cat is chasing a mouse.	고양이가 쥐를 쫓고 있다.
+piano	n	피아노	She plays the piano every day.	그녀는 매일 피아노를 친다.
+rocket	n	로켓	The rocket flew into space.	로켓이 우주로 날아갔다.
+calendar	n	달력	Mark the date on the calendar.	달력에 그 날짜를 표시해라.
+slide	v,n	미끄러지다; 미끄럼틀	The kids are playing on the slide.	아이들이 미끄럼틀에서 놀고 있다.
+tiger	n	호랑이	A tiger is a very strong animal.	호랑이는 아주 힘센 동물이다.
+toy	n	장난감	The child is playing with his toys.	그 아이는 장난감을 가지고 놀고 있다.
+candy	n	사탕	Too much candy is bad for your teeth.	사탕을 너무 많이 먹으면 이에 나쁘다.
+fool	n	바보	Don't be a fool.	바보같이 굴지 마.
+jet	n	제트기	A jet flew over our house.	제트기가 우리 집 위로 날아갔다.
+pin	n	핀	She wore a pin in her hair.	그녀는 머리에 핀을 꽂았다.
+autumn	n	가을	Leaves turn red in autumn.	가을에는 나뭇잎이 붉게 변한다.
+lion	n	사자	The lion is the king of animals.	사자는 동물의 왕이다.
+pipe	n	관, 파이프	The water pipe is broken.	수도관이 터졌다.
+grandfather	n	할아버지	My grandfather is 80 years old.	우리 할아버지는 여든 살이시다.
+lazy	adj	게으른	Don't be lazy. Clean your room.	게으름 피우지 마. 방 청소해.
+robot	n	로봇	This robot can talk.	이 로봇은 말을 할 수 있다.
+shoe	n	신발	Take off your shoes, please.	신발을 벗어 주세요.
+brush	n,v	솔, 붓; 솔질하다, (이를) 닦다	Brush your teeth after meals.	식사 후에 이를 닦아라.
+snake	n	뱀	I'm afraid of snakes.	나는 뱀이 무섭다.
+climb	v	오르다, 올라가다	We climbed the mountain last Sunday.	우리는 지난 일요일에 그 산에 올랐다.
+handsome	adj	잘생긴	Her brother is tall and handsome.	그녀의 오빠는 키가 크고 잘생겼다.
+leaf	n	잎, 나뭇잎	The leaves are falling.	나뭇잎이 떨어지고 있다.
+dish	n	접시; 요리	I washed the dishes after dinner.	나는 저녁 먹고 설거지를 했다.
+duck	n	오리	Ducks are swimming in the pond.	오리들이 연못에서 헤엄치고 있다.
+scientist	n	과학자	She wants to be a scientist.	그녀는 과학자가 되고 싶어 한다.
+swim	v	수영하다	I can swim very well.	나는 수영을 아주 잘한다.
+beside	prep	~ 옆에	Come and sit beside me.	와서 내 옆에 앉아.
+coin	n	동전	He collects old coins.	그는 오래된 동전을 모은다.
+poster	n	포스터	We made a poster for the school festival.	우리는 학교 축제 포스터를 만들었다.
+sheep	n	양	The sheep are eating grass.	양들이 풀을 먹고 있다.
+taxi	n	택시	Let's take a taxi.	택시 타자.
+ceiling	n	천장	There is a spider on the ceiling.	천장에 거미가 있다.
+soap	n	비누	Wash your hands with soap.	비누로 손을 씻어라.
+gentle	adj	온화한, 부드러운	My grandfather is a gentle person.	우리 할아버지는 온화한 분이시다.
+aunt	n	이모, 고모, 숙모	My aunt lives in Busan.	우리 이모는 부산에 사신다.
+classroom	n	교실	Our classroom is on the third floor.	우리 교실은 3층에 있다.
+farmer	n	농부	The farmer grows rice and vegetables.	그 농부는 쌀과 채소를 기른다.
+soup	n	수프, 국	This soup is too salty.	이 국은 너무 짜다.
+blank	adj,n	빈; 빈칸	Fill in the blanks with the right words.	알맞은 단어로 빈칸을 채워라.
+cow	n	소, 젖소	Cows give us milk.	소는 우리에게 우유를 준다.
+grandmother	n	할머니	My grandmother lives with us.	우리 할머니는 우리와 함께 사신다.
+hurry	v,n	서두르다; 서두름	Hurry up, or you'll be late.	서둘러, 안 그러면 늦을 거야.
+pig	n	돼지	The pig is rolling in the mud.	돼지가 진흙탕에서 뒹굴고 있다.
+thunder	n	천둥	I heard thunder last night.	나는 어젯밤 천둥소리를 들었다.
+zoo	n	동물원	We saw pandas at the zoo.	우리는 동물원에서 판다를 봤다.
+homework	n	숙제	I have a lot of homework today.	나는 오늘 숙제가 많다.
+lip	n	입술	Her lips are red.	그녀의 입술은 빨갛다.
+sandwich	n	샌드위치	I made a sandwich for lunch.	나는 점심으로 샌드위치를 만들었다.
+deer	n	사슴	We saw a deer in the forest.	우리는 숲에서 사슴을 보았다.
+jungle	n	정글, 밀림	Tigers live in the jungle.	호랑이는 정글에 산다.
+drum	n	북, 드럼	He plays the drum in the band.	그는 밴드에서 드럼을 친다.
+grandma	n	할머니	Grandma tells me old stories.	할머니는 나에게 옛날이야기를 해 주신다.
+potato	n	감자	I like baked potatoes.	나는 구운 감자를 좋아한다.
+stamp	n	우표; 도장	Put a stamp on the envelope.	봉투에 우표를 붙여라.
+lemon	n	레몬	Lemons are sour.	레몬은 시다.
+pine	n	소나무	Pine trees stay green all year.	소나무는 일 년 내내 푸르다.
+bee	n	벌	A bee is flying around the flowers.	벌 한 마리가 꽃 주위를 날고 있다.
+diary	n	일기(장)	I write in my diary every night.	나는 매일 밤 일기를 쓴다.
+jeans	n	청바지	He is wearing blue jeans.	그는 파란 청바지를 입고 있다.
+meter	n	미터	The pool is 25 meters long.	그 수영장은 길이가 25미터다.
+cartoon	n	만화(영화)	My little brother watches cartoons every day.	내 남동생은 매일 만화를 본다.
+elephant	n	코끼리	An elephant has a long nose.	코끼리는 코가 길다.
+tooth	n	이, 치아	Brush your teeth before bed.	자기 전에 이를 닦아라.
+basket	n	바구니	The basket is full of apples.	바구니에 사과가 가득하다.
+cookie	n	쿠키, 과자	Grandma baked cookies for us.	할머니께서 우리에게 쿠키를 구워 주셨다.
+ink	n	잉크	My pen is out of ink.	내 펜은 잉크가 다 떨어졌다.
+monkey	n	원숭이	The monkey is eating a banana.	원숭이가 바나나를 먹고 있다.
+rainbow	n	무지개	Look at the rainbow in the sky!	하늘에 무지개 좀 봐!
+sunny	adj	햇빛이 밝은, 화창한	It's sunny today.	오늘은 날씨가 화창하다.
+doll	n	인형	My little sister has many dolls.	내 여동생은 인형이 많다.
+shout	v	소리치다	Don't shout at me.	나한테 소리 지르지 마.
+lamp	n	등, 램프	Turn on the lamp. It's dark.	등 좀 켜. 어두워.
+rabbit	n	토끼	The rabbit has long ears.	토끼는 귀가 길다.
+subway	n	지하철	I take the subway to school.	나는 지하철을 타고 학교에 간다.
+echo	n	메아리	We heard an echo in the mountains.	우리는 산에서 메아리를 들었다.
+fork	n	포크	We eat spaghetti with a fork.	우리는 스파게티를 포크로 먹는다.
+dictionary	n	사전	Look up the word in the dictionary.	그 단어를 사전에서 찾아봐라.
+banana	n	바나나	Monkeys love bananas.	원숭이는 바나나를 아주 좋아한다.
+puppy	n	강아지	My puppy follows me everywhere.	우리 강아지는 나를 어디든 따라다닌다.
+bicycle	n	자전거	I ride my bicycle to school.	나는 자전거를 타고 학교에 간다.
+skirt	n	치마	She is wearing a short skirt.	그녀는 짧은 치마를 입고 있다.
+pencil	n	연필	Write with a pencil.	연필로 써라.
+vegetable	n	채소	Eat a lot of vegetables.	채소를 많이 먹어라.
+butterfly	n	나비	A butterfly sat on the flower.	나비 한 마리가 꽃에 앉았다.
+airplane	n	비행기	The airplane is flying over the clouds.	비행기가 구름 위를 날고 있다.
+turtle	n	거북	The turtle walks slowly.	거북은 천천히 걷는다.
+balloon	n	풍선	The child is holding a red balloon.	그 아이는 빨간 풍선을 들고 있다.
+frog	n	개구리	A frog jumped into the pond.	개구리 한 마리가 연못으로 뛰어들었다.
+umbrella	n	우산	Take an umbrella with you.	우산 가지고 가.
+candle	n	양초	There are fifteen candles on the cake.	케이크에 초가 열다섯 개 있다.
+spoon	n	숟가락	Koreans eat rice with a spoon.	한국인은 숟가락으로 밥을 먹는다.
+hiking	n	도보 여행, 하이킹	We went hiking on the weekend.	우리는 주말에 하이킹을 갔다.
+ant	n	개미	An ant is very small but strong.	개미는 아주 작지만 힘이 세다.
+curtain	n	커튼	Open the curtains, please.	커튼 좀 열어 주세요.
+tomato	n	토마토	Tomatoes are red.	토마토는 빨갛다.
+ruler	n	자; 통치자	Draw a line with a ruler.	자로 선을 그어라.
+pardon	n,int	용서; 뭐라고요?	Pardon? Can you say that again?	뭐라고? 다시 말해 줄래?
+carpenter	n	목수	The carpenter made a wooden chair.	목수가 나무 의자를 만들었다.
+ribbon	n	리본	She tied her hair with a ribbon.	그녀는 리본으로 머리를 묶었다.
+sofa	n	소파	Dad is sleeping on the sofa.	아빠가 소파에서 주무시고 계신다.
+picnic	n	소풍	Let's go on a picnic this Saturday.	이번 토요일에 소풍 가자.
+playground	n	운동장, 놀이터	The children are playing on the playground.	아이들이 운동장에서 놀고 있다.
+supermarket	n	슈퍼마켓	Let's buy some snacks at the supermarket.	슈퍼마켓에서 간식 좀 사자.
+insect	n	곤충	Ants and bees are insects.	개미와 벌은 곤충이다.
+notebook	n	공책; 노트북 컴퓨터	Write it down in your notebook.	그걸 공책에 적어라.
+rainy	adj	비가 오는	I stay home on rainy days.	나는 비 오는 날에는 집에 있는다.
+skate	v	스케이트를 타다	We skated on the frozen lake.	우리는 얼어붙은 호수에서 스케이트를 탔다.
+supper	n	저녁 식사	We had supper at six.	우리는 6시에 저녁을 먹었다.
+thirsty	adj	목마른	I'm thirsty. Can I have some water?	목말라. 물 좀 마셔도 돼?
+violin	n	바이올린	She plays the violin in the orchestra.	그녀는 오케스트라에서 바이올린을 연주한다.
+glove	n	장갑	Wear your gloves. It's cold.	장갑 껴. 추워.
+strawberry	n	딸기	I love strawberry ice cream.	나는 딸기 아이스크림을 정말 좋아한다.
+stove	n	(요리용) 레인지, 난로	The pot is on the stove.	냄비가 레인지 위에 있다.
+grape	n	포도	These grapes are very sweet.	이 포도는 아주 달다.
+chalk	n	분필	The teacher writes with chalk.	선생님은 분필로 글씨를 쓰신다.
+sleepy	adj	졸린	I'm sleepy. I want to go to bed.	졸려. 자고 싶어.
+dolphin	n	돌고래	Dolphins are very smart animals.	돌고래는 아주 똑똑한 동물이다.
+carrot	n	당근	Rabbits like carrots.	토끼는 당근을 좋아한다.
+sock	n	양말	I can't find my other sock.	내 양말 한 짝을 못 찾겠다.
+scissors	n	가위	Cut the paper with scissors.	가위로 종이를 잘라라.
+windy	adj	바람이 부는	It's windy outside.	밖에 바람이 분다.
+hen	n	암탉	The hen laid an egg.	암탉이 알을 낳았다.
+cloudy	adj	흐린, 구름 낀	It's cloudy and cold today.	오늘은 흐리고 춥다.
+pear	n	배 (과일)	This pear is very juicy.	이 배는 즙이 아주 많다.
+hamburger	n	햄버거	I had a hamburger for lunch.	나는 점심으로 햄버거를 먹었다.
+noodle	n	국수, 면	I like spicy noodles.	나는 매운 국수를 좋아한다.
+firefighter	n	소방관	The firefighter saved the child.	소방관이 그 아이를 구했다.
+watermelon	n	수박	We ate watermelon on a hot day.	우리는 더운 날 수박을 먹었다.
+classmate	n	반 친구	He is my classmate.	그는 우리 반 친구다.
+giraffe	n	기린	A giraffe has a very long neck.	기린은 목이 아주 길다.	dʒəˈræf
+melon	n	멜론	This melon is sweet and juicy.	이 멜론은 달고 즙이 많다.
+excite	v	신나게 하다, 흥분시키다	The news excited everyone.	그 소식은 모두를 신나게 했다.
+stair	n	계단	Go up the stairs to the second floor.	계단으로 2층에 올라가라.
+crayon	n	크레용	The child drew a house with crayons.	그 아이는 크레용으로 집을 그렸다.
+eraser	n	지우개	Can I borrow your eraser?	지우개 좀 빌려도 될까?
+chopstick	n	젓가락	Koreans eat with chopsticks.	한국인은 젓가락으로 먹는다.

@@ -39,6 +39,20 @@
   }
 }
 
+/* 회독 영단어: 하늘색 (회독 TOEIC과 구분) */
+:root[data-app='voca'] {
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-app='voca'] {
+    --accent: #38bdf8;
+    --accent-soft: #0c3048;
+    --accent-text: #04131c;
+  }
+}
+
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
@@ -1460,4 +1474,108 @@ p {
   padding: 1px 2px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+}
+
+/* ---------- 공부 안내 (회독 영단어) ---------- */
+
+.guide {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 14px 16px 12px;
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+}
+
+.guide-title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.guide-rules {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rule;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.guide-rules li {
+  counter-increment: rule;
+  position: relative;
+  padding-left: 28px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.guide-rules li::before {
+  content: counter(rule);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.guide-rules small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.think-nudge {
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--unknown);
+  background: var(--unknown-soft);
+  animation: fade-up 0.2s ease both;
+}
+
+.btn-unknown.nudge {
+  animation: nudge 1.2s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--unknown) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--unknown) 0%, transparent);
+  }
+}
+
+.pronounce-tip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 20px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  animation: fade-up 0.2s ease both;
+}
+
+.pronounce-tip svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
 }

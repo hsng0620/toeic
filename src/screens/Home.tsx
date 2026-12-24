@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { APP, storageKey } from '../app/config';
 import { useProgress } from '../app/useProgress';
 import { IconCalendar, IconChevron, IconFlame, IconSettings } from '../components/Icons';
 import { remainingCount } from '../core/session';
@@ -16,7 +17,7 @@ import {
   type Progress,
 } from '../storage/progress';
 
-const openKey = (vocab: Vocab) => `hoedok:ui:openLevels${vocab.book.prefix ? `:${vocab.book.id}` : ''}`;
+const openKey = (vocab: Vocab) => storageKey(`ui:openLevels${vocab.book.prefix ? `:${vocab.book.id}` : ''}`);
 
 function loadOpenLevels(vocab: Vocab): number[] | null {
   try {
@@ -140,7 +141,7 @@ export function Home({ vocab }: { vocab: Vocab }) {
   return (
     <div className="screen home">
       <header className="top-bar">
-        <h1 className="app-title">회독 TOEIC</h1>
+        <h1 className="app-title">{APP.name}</h1>
         <div className="top-actions">
           <button className="icon-btn" onClick={() => navigate('/history')} aria-label="학습 기록">
             <IconCalendar />
@@ -154,19 +155,21 @@ export function Home({ vocab }: { vocab: Vocab }) {
         </div>
       </header>
 
-      <div className="segmented book-switch" role="tablist" aria-label="단어장">
-        {BOOKS.map((b) => (
-          <button
-            key={b.id}
-            role="tab"
-            aria-selected={b.id === vocab.book.id}
-            className={b.id === vocab.book.id ? 'on' : ''}
-            onClick={() => switchBook(b.id)}
-          >
-            {b.name}
-          </button>
-        ))}
-      </div>
+      {BOOKS.length > 1 && (
+        <div className="segmented book-switch" role="tablist" aria-label="단어장">
+          {BOOKS.map((b) => (
+            <button
+              key={b.id}
+              role="tab"
+              aria-selected={b.id === vocab.book.id}
+              className={b.id === vocab.book.id ? 'on' : ''}
+              onClick={() => switchBook(b.id)}
+            >
+              {b.name}
+            </button>
+          ))}
+        </div>
+      )}
 
       <button className="continue" onClick={() => navigate(`/study/${target.deck}`)}>
         <span className="continue-kicker">이어서 학습</span>
@@ -176,6 +179,20 @@ export function Home({ vocab }: { vocab: Vocab }) {
           →
         </span>
       </button>
+
+      {APP.guide && (
+        <section className="guide" aria-label="공부 규칙">
+          <h2 className="guide-title">공부 규칙</h2>
+          <ol className="guide-rules">
+            {APP.guide.rules.map((r) => (
+              <li key={r.text}>
+                <span>{r.text}</span>
+                {r.sub && <small>{r.sub}</small>}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <button className="home-test" onClick={() => navigate('/test')}>
         <span>

@@ -18,6 +18,25 @@
 - 학습 기록은 브라우저 localStorage에 저장, JSON으로 내보내기/불러오기
 - PWA: 홈 화면에 추가 가능, 오프라인 동작 (단어 데이터와 폰트까지 미리 저장)
 
+## 회독 영단어 (학생용 기초 단어 앱)
+
+같은 코드로 만드는 두 번째 앱입니다. 중학생이 기초 단어부터 다시 외우도록 구성했습니다. 주소는 `https://<사용자>.github.io/toeic/voca/`입니다.
+
+- 단어 1,996개 · 83일 (하루 1 Day 25단어) (`voca/public/data/basic_vocab_chapters.json`)
+  - Lv.1 초등 필수 단어 856 (교육부 초등 권장 어휘 800 기준, 기능어 빼고 기초 단어 보충) → Lv.2 중학 기본 단어 503 → Lv.3 중학 필수 단어 477 → Lv.4 중학 필수 숙어 160
+  - 각 레벨 안에서는 자주 쓰이는 단어부터. 단어마다 발음기호, 쉬운 예문, 예문 해석
+- 공부 규칙 안내
+  - 홈 화면 "공부 규칙" 카드: 3초 안에 안 떠오르면 바로 모르겠음, 발음 듣고 소리 내어 따라 말하기, 헷갈리면 모르겠음, 끝까지
+  - 단어 카드를 3초 넘게 보고만 있으면 "너무 오래 생각하지 말기! 안 떠오르면 모르겠음" 안내가 뜨고 모르겠음 버튼이 깜빡임
+  - 모르겠음 뒤 설명 화면: "발음을 듣고 소리 내어 3번 따라 말해 보세요" 안내와 함께 발음을 한 번 더 들려줌
+  - 자동 발음이 처음부터 켜져 있음 (설정에서 끌 수 있음)
+- 학습 기록과 백업은 회독 TOEIC과 따로 저장 (localStorage 키 `voca:`, 백업 파일 `voca-backup-YYYY-MM-DD.json`)
+- 앱 이름, 단어장, 안내 문구, 기본 설정은 `src/apps.ts`에서 앱마다 지정
+- 단어를 고치거나 추가하려면 `scripts/voca/lv1.tsv`~`lv4.tsv`를 고친 뒤 `pip install cmudict` 후 `python3 scripts/voca/build.py`
+  - 한 줄 형식: `단어 ⇥ 품사 ⇥ 뜻 ⇥ 예문 ⇥ 예문 해석 [⇥ 발음기호]`. 파일 안의 순서가 공부 순서이고, 25개씩 Day가 나뉨
+  - 발음기호는 비워 두면 CMU 사전에서 자동으로 만듦 (같은 철자 다른 발음은 마지막 칸에 직접 적기)
+  - `--order`(`pip install wordfreq` 필요)를 붙이면 레벨마다 자주 쓰이는 단어 순으로 다시 정렬
+
 ## 사용법
 
 | 동작 | 방법 |
@@ -49,8 +68,9 @@ Node.js 20 이상이 필요합니다.
 ```bash
 npm install
 npm run dev        # http://localhost:5173/toeic/
+npm run dev:voca   # 회독 영단어: http://localhost:5173/toeic/voca/
 npm test           # 회독 로직 단위 테스트 (Vitest)
-npm run build      # dist/ 에 정적 파일 생성
+npm run build      # dist/ 에 정적 파일 생성 (회독 영단어는 dist/voca/)
 npm run preview    # 빌드 결과 확인 (http://localhost:4173/toeic/)
 ```
 
@@ -62,7 +82,11 @@ npm run preview    # 빌드 결과 확인 (http://localhost:4173/toeic/)
 public/
   data/toeic_vocab_chapters.json   단어 데이터 (앱 시작 시 fetch)
   favicon.svg, pwa-*.png           아이콘
+voca/public/                       회독 영단어의 단어 데이터와 아이콘
+scripts/voca/                      회독 영단어 단어 원본(TSV)과 데이터 생성 스크립트
 src/
+  apps.ts                          앱 목록 (이름, 단어장, 저장 키, 배포 경로, 안내 문구)
+  app/config.ts                    지금 빌드하는 앱 (vite --mode voca 이면 회독 영단어)
   core/session.ts                  회독 로직 (순수 함수) + session.test.ts
   storage/progress.ts              학습 기록 저장/검증/내보내기 + 테스트
   data/vocab.ts                    데이터 타입, 로딩, 품사 한글 표시
@@ -81,7 +105,7 @@ src/
 1. 이 코드를 `main` 브랜치에 올립니다.
 2. GitHub 저장소 → **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 바꿉니다.
 3. `main`에 push할 때마다 `.github/workflows/deploy.yml`이 테스트 → 빌드 → 배포를 실행합니다. (Actions 탭에서 수동 실행도 가능)
-4. 몇 분 뒤 `https://<사용자>.github.io/toeic/`에서 열립니다.
+4. 몇 분 뒤 `https://<사용자>.github.io/toeic/`에서 열립니다. 회독 영단어는 `https://<사용자>.github.io/toeic/voca/`입니다.
 
 > 무료 계정에서는 GitHub Pages를 쓰려면 저장소가 public이어야 합니다.
 
@@ -96,6 +120,8 @@ npx gh-pages -d dist
 ### 업데이트
 
 새 버전을 배포하면 앱을 다시 열 때 서비스 워커가 자동으로 새 버전을 받습니다. 바로 반영되지 않으면 앱을 완전히 닫았다가 다시 여세요. 학습 기록은 localStorage에 있어서 업데이트해도 유지됩니다.
+
+> 회독 영단어를 처음 배포한 뒤, 회독 TOEIC을 이미 쓰던 폰에서는 회독 TOEIC을 한 번 열어 새 버전을 받은 다음 `/toeic/voca/`를 여세요. 예전 버전의 서비스 워커가 `/toeic/voca/` 주소를 회독 TOEIC 화면으로 열 수 있습니다.
 
 ## 폰 홈 화면에 추가
 
@@ -112,7 +138,7 @@ npx gh-pages -d dist
 
 설정 → **기록 백업**에서
 
-- **내보내기**: `hoedok-backup-YYYY-MM-DD.json` 파일 저장 (회독 수, 진행 중 학습, 단어별 틀린 횟수, 설정)
+- **내보내기**: `hoedok-backup-YYYY-MM-DD.json` 파일 저장 (회독 수, 진행 중 학습, 단어별 틀린 횟수, 설정). 회독 영단어는 `voca-backup-YYYY-MM-DD.json`이고, 다른 앱의 백업 파일은 불러올 수 없음
 - **불러오기**: 백업 파일을 골라 현재 기록을 덮어씀 (확인 창이 뜸)
 
 브라우저 데이터를 지우면 기록도 지워지니 가끔 내보내기를 해 두세요.

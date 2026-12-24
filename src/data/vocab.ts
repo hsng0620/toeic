@@ -1,4 +1,7 @@
-export type Pos = 'n' | 'v' | 'adj' | 'adv' | 'phr' | 'prep' | 'conj';
+import type { BookInfo } from '../apps';
+import { APP } from '../app/config';
+
+export type Pos = 'n' | 'v' | 'adj' | 'adv' | 'phr' | 'prep' | 'conj' | 'pron' | 'aux' | 'int' | 'num';
 
 export interface Word {
   id: number;
@@ -45,21 +48,10 @@ export interface VocabData {
   words: Word[];
 }
 
-/** 단어장 */
-export interface BookInfo {
-  id: string;
-  name: string;
-  /** 기록 제목 앞에 붙이는 짧은 이름 (기본 단어장은 빈 값) */
-  tag: string;
-  file: string;
-  /** 학습 기록 키 앞에 붙는 값. 기본 단어장은 빈 값 (예전 기록과 호환) */
-  prefix: string;
-}
+export type { BookInfo };
 
-export const BOOKS: BookInfo[] = [
-  { id: 'main', name: '기본 단어장', tag: '', file: 'toeic_vocab_chapters.json', prefix: '' },
-  { id: 'yb', name: '노랭이', tag: '노랭이', file: 'yellow_vocab_chapters.json', prefix: 'yb:' },
-];
+/** 이 앱의 단어장 목록 (src/apps.ts) */
+export const BOOKS: BookInfo[] = APP.books;
 
 export const bookById = (id: string | undefined): BookInfo => BOOKS.find((b) => b.id === id) ?? BOOKS[0];
 
@@ -79,6 +71,10 @@ export const POS_LABEL: Record<string, string> = {
   phr: '숙',
   prep: '전',
   conj: '접',
+  pron: '대',
+  aux: '조',
+  int: '감',
+  num: '수',
 };
 
 /** 품사가 여러 개면 쉼표로 이어 저장한다 ('n,v' → 명·동) */

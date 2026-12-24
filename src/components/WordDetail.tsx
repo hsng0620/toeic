@@ -11,6 +11,10 @@ const POS_FULL: Record<string, string> = {
   phr: '숙어',
   prep: '전치사',
   conj: '접속사',
+  pron: '대명사',
+  aux: '조동사',
+  int: '감탄사',
+  num: '수사',
 };
 
 export function Example({ word }: { word: Word }) {

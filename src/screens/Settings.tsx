@@ -1,4 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react';
+import { APP } from '../app/config';
 import { useProgress } from '../app/useProgress';
 import { IconBack } from '../components/Icons';
 import type { Vocab } from '../data/vocab';
@@ -57,7 +58,7 @@ export function Settings({ vocab }: { vocab: Vocab }) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `hoedok-backup-${todayString()}.json`;
+      a.download = `${APP.storage}-backup-${todayString()}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -73,7 +74,7 @@ export function Settings({ vocab }: { vocab: Vocab }) {
     const text = await file.text().catch(() => '');
     const data = importJson(text);
     if (!data) {
-      window.alert('올바른 백업 파일이 아니에요.');
+      window.alert(`${APP.name}의 백업 파일이 아니에요.`);
       return;
     }
     if (!window.confirm('지금 기록을 불러온 파일로 덮어쓸까요?\n현재 기록은 사라집니다.')) return;

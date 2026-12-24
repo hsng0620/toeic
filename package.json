@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "dev:voca": "vite --mode voca",
+    "build": "tsc --noEmit && vite build && vite build --mode voca",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest"
