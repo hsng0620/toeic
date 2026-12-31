@@ -11,9 +11,9 @@ import {
 import { APP } from '../app/config';
 import { useProgress } from '../app/useProgress';
 import { IconClose, IconSpeaker, IconUndo } from '../components/Icons';
-import { WordDetail } from '../components/WordDetail';
+import { Example, WordDetail } from '../components/WordDetail';
 import { canUndo, currentWordId, isComplete, knownCount, remainingCount, type Answer } from '../core/session';
-import { IMPORTANCE_LABEL, importanceStars, posLabel, type Vocab } from '../data/vocab';
+import { IMPORTANCE_LABEL, importanceStars, posLabel, rotatingExample, type Vocab } from '../data/vocab';
 import { navigate } from '../lib/router';
 import { speak, speechSupported } from '../lib/speech';
 import { deckChapterId, weakDeck } from '../storage/progress';
@@ -125,6 +125,16 @@ export function Study({ vocab, deck }: { vocab: Vocab; deck: string }) {
 
   const wordId = phase.kind === 'question' ? (session ? currentWordId(session) : null) : phase.wordId;
   const word = wordId !== null ? vocab.wordById.get(wordId) : undefined;
+
+  // 문장 제시: Day 회독에서 단어를 예문 속에서 보여 준다 (테스트와 자주 틀리는 단어는 단어만)
+  const sentenceMode =
+    !!session && !session.once && deck !== weakDeck() && settings.sentenceBooks.includes(vocab.book.id);
+  // 예문은 볼 때마다 돌아가며 고른다. 답하면 seen이 늘어나므로 카드가 바뀔 때만 다시 고른다
+  const exPick = useRef<{ id: number; card: number; seen: number } | null>(null);
+  if (word && (exPick.current?.id !== word.id || exPick.current.card !== cardKey)) {
+    exPick.current = { id: word.id, card: cardKey, seen: progress.words[word.id]?.seen ?? 0 };
+  }
+  const shown = sentenceMode && word ? rotatingExample(word, exPick.current?.seen ?? 0) : undefined;
 
   // 자동 발음
   useEffect(() => {
@@ -278,36 +288,70 @@ export function Study({ vocab, deck }: { vocab: Vocab; deck: string }) {
                   </span>
                 )}
               </div>
-              <h1 className={`word ${wordSizeClass(word.word)}`} lang="en">
-                {word.word}
-              </h1>
-              {word.ipa && (
-                <p className="ipa" lang="en">
-                  [{word.ipa}]
-                </p>
+              {shown ? (
+                <>
+                  <p className="card-sentence" lang="en">
+                    <Example word={word} text={shown.example.en} />
+                  </p>
+                  <p className="sentence-word" lang="en">
+                    <b>{word.word}</b>
+                    {word.ipa && <span className="sentence-ipa"> [{word.ipa}]</span>}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h1 className={`word ${wordSizeClass(word.word)}`} lang="en">
+                    {word.word}
+                  </h1>
+                  {word.ipa && (
+                    <p className="ipa" lang="en">
+                      [{word.ipa}]
+                    </p>
+                  )}
+                </>
               )}
               {speechSupported && (
-                <button
-                  className="speak-btn"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    speak(word.word);
-                  }}
-                  onPointerDown={(e) => e.stopPropagation()}
-                  aria-label="발음 듣기"
-                >
-                  <IconSpeaker />
-                </button>
+                <div className="speak-row">
+                  <button
+                    className="speak-btn"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      speak(word.word);
+                    }}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    aria-label="발음 듣기"
+                  >
+                    <IconSpeaker />
+                  </button>
+                  {shown && (
+                    <button
+                      className="speak-pill"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        speak(shown.example.en);
+                      }}
+                      onPointerDown={(e) => e.stopPropagation()}
+                      aria-label="문장 듣기"
+                    >
+                      <IconSpeaker />
+                      문장
+                    </button>
+                  )}
+                </div>
               )}
               {phase.kind === 'known' ? (
                 <>
                   <p className="quick-meaning">{word.meaning}</p>
+                  {shown?.example.ko && <p className="quick-ko">{shown.example.ko}</p>}
                   <p className="peek-hint">탭하면 바로 넘어가요</p>
                 </>
               ) : (
                 phase.kind === 'question' &&
                 (peek ? (
-                  <p className="quick-meaning">{word.meaning}</p>
+                  <>
+                    <p className="quick-meaning">{word.meaning}</p>
+                    {shown?.example.ko && <p className="quick-ko">{shown.example.ko}</p>}
+                  </>
                 ) : slow ? (
                   <p className="think-nudge" role="status">
                     너무 오래 생각하지 말기! 안 떠오르면 <b>모르겠음</b>
@@ -323,7 +367,7 @@ export function Study({ vocab, deck }: { vocab: Vocab; deck: string }) {
                 {guide.pronounceTip}
               </p>
             )}
-            {phase.kind === 'unknown' && <WordDetail word={word} />}
+            {phase.kind === 'unknown' && <WordDetail word={word} exampleIndex={shown?.index ?? 0} />}
           </div>
           </div>
         )}

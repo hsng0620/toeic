@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { answer, createSession } from '../core/session';
-import { applyLayout, bumpWord, emptyProgress, exportJson, importJson, logAnswer, logCompletion, missesSince, resetDeck, updateDeck } from './progress';
+import { applyLayout, bumpSeen, bumpWord, emptyProgress, parseProgress, exportJson, importJson, logAnswer, logCompletion, missesSince, resetDeck, updateDeck } from './progress';
 
 describe('progress', () => {
   it('내보낸 JSON을 다시 불러오면 같은 기록이 된다 (진행 중 세션 포함)', () => {
@@ -117,5 +117,25 @@ describe('단어장별 기록', () => {
     } finally {
       m.setCurrentBook({ id: 'main', prefix: '' });
     }
+  });
+});
+
+describe('문장 제시', () => {
+  it('답한 횟수를 세고 되돌리면 줄인다', () => {
+    let p = bumpSeen(emptyProgress(), 7, 1);
+    p = bumpSeen(p, 7, 1);
+    expect(p.words[7].seen).toBe(2);
+    p = bumpSeen(bumpSeen(p, 7, -1), 7, -1);
+    expect(p.words[7].seen).toBeUndefined();
+  });
+
+  it('설정과 횟수를 저장하고 불러온다', () => {
+    const p = bumpSeen({ ...emptyProgress(), settings: { ...emptyProgress().settings, sentenceBooks: ['yb'] } }, 3, 2);
+    const back = parseProgress(JSON.parse(JSON.stringify(p)))!;
+    expect(back.settings.sentenceBooks).toEqual(['yb']);
+    expect(back.words[3].seen).toBe(2);
+    // 예전 기록(설정 없음)은 앱 기본값
+    const old = parseProgress({ version: 1, decks: {}, words: {}, settings: {} })!;
+    expect(Array.isArray(old.settings.sentenceBooks)).toBe(true);
   });
 });

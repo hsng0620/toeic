@@ -10,6 +10,8 @@ export interface Settings {
   speakInSilentMode: boolean;
   /** 자주 틀리는 단어를 이 날짜(YYYY-MM-DD) 이후에 틀린 것만 모은다. 빈 값이면 전체 */
   weakSince: string;
+  /** 단어를 예문 속에서 보여 주는 단어장 id 목록 (Day 회독만. 테스트와 자주 틀리는 단어는 단어만) */
+  sentenceBooks: string[];
 }
 
 export interface DeckRecord {
@@ -31,6 +33,8 @@ export interface WordStat {
   missDays?: Record<string, number>;
   /** 날짜별 기록 전에 쌓인 횟수를 마지막으로 본 날짜 (근사용, 처음 기록할 때 고정) */
   legacySeen?: string;
+  /** 답한 횟수 (문장 제시 모드에서 예문을 돌아가며 고르는 데 쓴다) */
+  seen?: number;
 }
 
 /** 하루 학습량 */
@@ -98,6 +102,7 @@ export const DEFAULT_SETTINGS: Settings = {
   knownRevealMs: 800,
   weakSince: '',
   speakInSilentMode: true,
+  sentenceBooks: [],
   // 앱마다 다른 기본값 (회독 영단어: 자동 발음 켜짐)
   ...APP.settings,
 };
@@ -183,6 +188,7 @@ export function parseProgress(raw: unknown): Progress | null {
     const stat: WordStat = { miss: Math.max(0, Math.floor(num(w.miss, 0))) };
     if (typeof w.lastSeen === 'string') stat.lastSeen = w.lastSeen;
     if (typeof w.legacySeen === 'string') stat.legacySeen = w.legacySeen;
+    if (typeof w.seen === 'number' && w.seen > 0) stat.seen = Math.floor(w.seen);
     if (w.missDays && typeof w.missDays === 'object') {
       const md: Record<string, number> = {};
       for (const [day, n] of Object.entries(w.missDays as Record<string, unknown>)) {
@@ -227,6 +233,9 @@ export function parseProgress(raw: unknown): Progress | null {
     knownRevealMs: Math.max(0, Math.min(5000, num(s.knownRevealMs, DEFAULT_SETTINGS.knownRevealMs))),
     speakInSilentMode: typeof s.speakInSilentMode === 'boolean' ? s.speakInSilentMode : DEFAULT_SETTINGS.speakInSilentMode,
     weakSince: typeof s.weakSince === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.weakSince) ? s.weakSince : '',
+    sentenceBooks: Array.isArray(s.sentenceBooks)
+      ? s.sentenceBooks.filter((b): b is string => typeof b === 'string')
+      : [...DEFAULT_SETTINGS.sentenceBooks],
   };
 
   return {
@@ -361,6 +370,16 @@ export function bumpWord(p: Progress, wordId: number, missDelta: number, today =
     if (Object.keys(md).length) next.missDays = md;
     else delete next.missDays;
   }
+  return { ...p, words: { ...p.words, [wordId]: next } };
+}
+
+/** 답한 횟수 +delta (되돌리기는 -1) */
+export function bumpSeen(p: Progress, wordId: number, delta: number): Progress {
+  const cur = p.words[wordId] ?? { miss: 0 };
+  const seen = Math.max(0, (cur.seen ?? 0) + delta);
+  const next: WordStat = { ...cur };
+  if (seen > 0) next.seen = seen;
+  else delete next.seen;
   return { ...p, words: { ...p.words, [wordId]: next } };
 }
 

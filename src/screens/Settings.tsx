@@ -117,6 +117,18 @@ export function Settings({ vocab }: { vocab: Vocab }) {
           onChange={(v) => update({ shuffle: v })}
         />
         <Toggle
+          label={`문장으로 제시 (${vocab.book.name})`}
+          desc="Day 회독에서 단어를 예문 속에서 보여 줘요. 예문이 여러 개면 볼 때마다 바뀌어요. 테스트와 자주 틀리는 단어는 단어만"
+          checked={s.sentenceBooks.includes(vocab.book.id)}
+          onChange={(v) =>
+            update({
+              sentenceBooks: v
+                ? [...s.sentenceBooks.filter((b) => b !== vocab.book.id), vocab.book.id]
+                : s.sentenceBooks.filter((b) => b !== vocab.book.id),
+            })
+          }
+        />
+        <Toggle
           label="자동 발음"
           desc={speechSupported ? '카드가 나올 때 발음 재생' : '이 브라우저는 음성 합성을 지원하지 않아요'}
           checked={s.autoSpeak}

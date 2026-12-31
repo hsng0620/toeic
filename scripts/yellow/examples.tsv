@@ -1,0 +1,160 @@
+# 문장 제시 모드에서 돌아가며 보여 줄 추가 예문 (기본 예문 외). 노랭이 뜻(품사)에 맞게 쓴다
+# 단어(@Day 가능)<TAB>예문<TAB>예문 해석   — 한 단어에 여러 줄 가능
+resume@1	Applicants should attach a resume to their e-mail.	지원자는 이메일에 이력서를 첨부해야 한다.
+resume@1	Please update your resume before the job fair.	취업 박람회 전에 이력서를 업데이트하세요.
+applicant	The job applicants will be interviewed next week.	구직자들은 다음 주에 면접을 보게 된다.
+applicant	Only qualified applicants will be contacted.	자격을 갖춘 지원자에게만 연락드립니다.
+requirement	Candidates must meet the minimum requirements for the job.	지원자는 그 직무의 최소 요건을 충족해야 한다.
+requirement	A driver's license is a requirement for this position.	이 직책은 운전면허가 필수 요건이다.
+meet	Unfortunately, the applicant did not meet the requirements.	안타깝게도 그 지원자는 요건을 충족하지 못했다.
+meet	We hired more staff to meet the growing demand.	늘어나는 수요를 충족하기 위해 직원을 더 고용했다.
+qualified	She is highly qualified for the position.	그녀는 그 직책에 매우 적합한 자격을 갖추고 있다.
+qualified	Only qualified technicians may repair the machines.	자격을 갖춘 기술자만 기계를 수리할 수 있다.
+candidate	We have narrowed the list down to three candidates.	우리는 후보를 세 명으로 좁혔다.
+candidate	The committee will interview each candidate separately.	위원회는 후보자를 한 명씩 따로 면접할 것이다.
+confidence	She answered every question with confidence.	그녀는 모든 질문에 자신 있게 대답했다.
+confidence	The board has full confidence in the new CEO.	이사회는 새 CEO를 전적으로 신임한다.
+highly	Mr. Kim is a highly experienced engineer.	김 씨는 매우 경험이 풍부한 엔지니어이다.
+highly	Our customer service team is highly rated.	우리 고객 서비스팀은 매우 높은 평가를 받는다.
+professional	The hotel staff were friendly and professional.	호텔 직원들은 친절하고 전문적이었다.
+professional	We recommend consulting a tax professional.	세무 전문가와 상담할 것을 권합니다.
+interview	We will interview five candidates on Friday.	우리는 금요일에 지원자 다섯 명을 면접할 것이다.
+interview	Please arrive ten minutes early for your job interview.	면접에는 10분 일찍 도착해 주세요.
+hire	The company hired a consultant to improve efficiency.	그 회사는 효율을 높이기 위해 컨설턴트를 고용했다.
+hire	We are hiring part-time staff for the holiday season.	연말 시즌을 위해 시간제 직원을 고용하고 있다.
+training	All new employees receive on-the-job training.	모든 신입 직원은 현장 교육을 받는다.
+training	The training program is designed for new managers.	그 교육 프로그램은 신임 관리자를 위해 마련되었다.
+reference	Please provide two letters of reference.	추천서 두 통을 제출해 주세요.
+reference	My former manager agreed to write me a reference.	전 상사가 내 추천서를 써 주기로 했다.
+position	She applied for the position of sales manager.	그녀는 영업 관리자 직책에 지원했다.
+position	Please position the sign near the entrance.	안내판을 입구 근처에 두세요.
+achievement	The award recognizes outstanding achievement in research.	그 상은 연구 분야의 뛰어난 성취를 기린다.
+achievement	Finishing the marathon gave him a sense of achievement.	마라톤 완주는 그에게 성취감을 주었다.
+impressed	The client was impressed by our quick response.	고객은 우리의 빠른 대응에 감명을 받았다.
+impressed	I was deeply impressed with the quality of the service.	나는 서비스의 질에 깊은 인상을 받았다.
+excellent	The hotel provides excellent service to its guests.	그 호텔은 투숙객에게 훌륭한 서비스를 제공한다.
+excellent	She has excellent communication skills.	그녀는 의사소통 능력이 훌륭하다.
+eligible	Employees are eligible for paid leave after one year.	직원은 1년이 지나면 유급 휴가를 받을 자격이 있다.
+eligible	Only residents are eligible to apply for the program.	거주자만 그 프로그램에 지원할 자격이 있다.
+identify	The survey helped us identify customer needs.	그 설문 조사는 고객의 요구를 확인하는 데 도움이 되었다.
+identify	Please identify yourself at the security desk.	보안 데스크에서 신원을 확인해 주세요.
+associate	Many people associate coffee with mornings.	많은 사람이 커피를 아침과 연관 짓는다.
+associate	The health risks associated with smoking are well known.	흡연과 관련된 건강상의 위험은 잘 알려져 있다.
+condition	Please read the terms and conditions carefully.	약관을 꼼꼼히 읽어 주세요.
+condition	The job offer comes with several conditions.	그 일자리 제안에는 몇 가지 조건이 따른다.
+employment	He found employment at a local bank.	그는 지역 은행에 일자리를 구했다.
+employment	The new factory will create employment for 500 people.	새 공장은 500명의 고용을 창출할 것이다.
+lack	The project failed due to a lack of funding.	그 프로젝트는 자금 부족으로 실패했다.
+lack	Many young applicants lack work experience.	젊은 지원자 중 상당수가 업무 경험이 없다.
+managerial	She was promoted to a managerial position.	그녀는 관리직으로 승진했다.
+managerial	The course helps employees develop managerial skills.	그 과정은 직원들이 관리 능력을 기르도록 돕는다.
+diligent	Diligent workers are often rewarded with promotions.	성실한 직원은 종종 승진으로 보상받는다.
+diligent	Thanks to his diligent efforts, the project was a success.	그의 성실한 노력 덕분에 프로젝트는 성공했다.
+familiar	Applicants should be familiar with accounting software.	지원자는 회계 소프트웨어에 익숙해야 한다.
+familiar	The song sounds familiar to me.	그 노래는 내게 친숙하게 들린다.
+proficiency	Proficiency in Spanish is a plus.	스페인어에 능숙하면 우대한다.
+proficiency	All applicants must take an English proficiency test.	모든 지원자는 영어 능력 시험을 봐야 한다.
+prospective	We sent brochures to prospective clients.	우리는 장래 고객에게 안내 책자를 보냈다.
+prospective	The manager will meet with prospective employees this afternoon.	관리자는 오늘 오후 채용 예정자들을 만날 것이다.
+appeal	The idea of working from home appeals to many employees.	재택근무라는 생각은 많은 직원의 관심을 끈다.
+appeal	This design may not appeal to older customers.	이 디자인은 나이 든 고객에게는 매력적이지 않을 수 있다.
+specialize	Our company specializes in online marketing.	우리 회사는 온라인 마케팅을 전문으로 한다.
+specialize	He decided to specialize in international law.	그는 국제법을 전공하기로 했다.
+apprehensive	Many employees were apprehensive about the merger.	많은 직원이 합병을 걱정했다.
+apprehensive	I felt a little apprehensive before my first day at work.	첫 출근 전에 나는 조금 걱정이 됐다.
+consultant	She works as a management consultant.	그녀는 경영 컨설턴트로 일한다.
+consultant	The consultant recommended reducing costs.	그 고문은 비용 절감을 권고했다.
+entitle	This ticket entitles you to free entry to the museum.	이 표가 있으면 박물관에 무료로 입장할 자격이 생긴다.
+entitle	Full-time employees are entitled to 15 days of paid vacation.	정규직 직원은 15일의 유급 휴가를 받을 자격이 있다.
+degree	A master's degree is preferred for this position.	이 직책은 석사 학위 소지자를 우대한다.
+degree	He earned a degree in engineering from a local university.	그는 지역 대학에서 공학 학위를 받았다.
+payroll	The company has over 200 employees on the payroll.	그 회사는 임금 대장에 오른 직원이 200명이 넘는다.
+payroll	Please send your timesheet to the payroll office by Friday.	근무 시간 기록표를 금요일까지 급여 담당 부서에 보내 주세요.
+recruit	We need to recruit more volunteers for the event.	행사를 위해 자원봉사자를 더 모집해야 한다.
+recruit	The company is recruiting sales representatives.	그 회사는 영업 사원을 모집하고 있다.
+certification	Employees receive certification after completing the course.	직원은 과정을 마치면 증명서를 받는다.
+certification	The factory received safety certification last month.	그 공장은 지난달 안전 인증을 받았다.
+occupation	Teaching is a rewarding occupation.	교직은 보람 있는 직업이다.
+occupation	Nursing is one of the fastest-growing occupations.	간호직은 가장 빠르게 성장하는 직업 중 하나이다.
+wage	Workers are demanding higher wages.	근로자들은 임금 인상을 요구하고 있다.
+wage	The hourly wage for this job is $15.	이 일의 시급은 15달러이다.
+attire	Please wear formal attire to the awards dinner.	시상식 만찬에는 정장을 입어 주세요.
+attire	Casual attire is acceptable on Fridays.	금요일에는 편안한 복장도 괜찮다.
+code	The building code requires two fire exits on each floor.	건축 규정상 층마다 비상구가 두 개 있어야 한다.
+code	Enter the access code to open the door.	문을 열려면 출입 암호를 입력하세요.
+concern	Several customers expressed concern about the price increase.	여러 고객이 가격 인상에 대해 우려를 표했다.
+concern	The new policy concerns all part-time employees.	새 정책은 모든 시간제 직원과 관련된다.
+policy	Smoking is against company policy.	흡연은 회사 규정에 어긋난다.
+policy	Make sure your insurance policy covers flight delays.	보험 증권이 항공편 지연을 보장하는지 확인하세요.
+comply	All products must comply with safety standards.	모든 제품은 안전 기준을 준수해야 한다.
+comply	Companies that fail to comply will be fined.	준수하지 않는 회사는 벌금을 물게 된다.
+regulation	The new regulations take effect next month.	새 규정은 다음 달에 시행된다.
+regulation	Please comply with all building regulations.	건물 규정을 모두 준수해 주세요.
+exception	All staff must attend, with the exception of the night shift.	야간 근무자를 제외한 모든 직원은 참석해야 한다.
+exception	We cannot make an exception to the rule.	규칙에 예외를 둘 수는 없다.
+adhere	Employees must adhere to the safety guidelines.	직원은 안전 지침을 지켜야 한다.
+adhere	We will adhere to the original schedule.	우리는 원래 일정을 고수할 것이다.
+severely	The building was severely damaged by the storm.	건물이 폭풍으로 심하게 손상되었다.
+severely	Employees who misuse company funds will be severely punished.	회사 자금을 유용한 직원은 엄하게 처벌받는다.
+refrain	Guests are asked to refrain from smoking in the lobby.	투숙객은 로비에서 흡연을 삼가 주시기 바랍니다.
+refrain	Please refrain from talking during the performance.	공연 중에는 대화를 삼가 주세요.
+permission	You must ask for permission before using the company car.	회사 차를 쓰기 전에 허락을 받아야 한다.
+permission	No one may enter the lab without permission.	허가 없이는 누구도 실험실에 들어갈 수 없다.
+access	Visitors can access the Internet in the lobby.	방문객은 로비에서 인터넷에 접속할 수 있다.
+access	Only authorized staff have access to the files.	권한이 있는 직원만 그 파일을 이용할 수 있다.
+thoroughly	The machines are thoroughly checked every month.	기계는 매달 철저하게 점검된다.
+thoroughly	I thoroughly enjoyed the conference.	나는 그 회의가 대단히 즐거웠다.
+revise	Please revise the report and send it back by Friday.	보고서를 수정해서 금요일까지 다시 보내 주세요.
+revise	The company revised its sales forecast for the year.	그 회사는 올해 매출 전망을 수정했다.
+approach	The manager took a different approach to the problem.	관리자는 그 문제에 다른 접근법을 택했다.
+approach	This approach saved the company a lot of money.	이 처리 방법으로 회사는 많은 돈을 아꼈다.
+approval	All expenses require approval from a manager.	모든 지출은 관리자의 승인이 필요하다.
+approval	The new drug received government approval.	그 신약은 정부 승인을 받았다.
+form	Please complete the registration form online.	온라인으로 등록 양식을 작성해 주세요.
+form	Payment can be made in the form of cash or credit card.	결제는 현금이나 신용 카드 형태로 할 수 있다.
+immediately	Report any accidents to your supervisor immediately.	사고가 나면 즉시 상사에게 보고하세요.
+immediately	The new rules take effect immediately.	새 규칙은 즉시 시행된다.
+inspection	The equipment is due for inspection next week.	그 장비는 다음 주에 점검을 받을 예정이다.
+inspection	Inspectors carried out a careful inspection of the building.	검사관들이 건물을 꼼꼼히 검사했다.
+arrangement	My assistant will handle the travel arrangements.	출장 준비는 제 비서가 맡을 겁니다.
+arrangement	We made arrangements to meet the client at the airport.	우리는 공항에서 고객을 만나도록 준비해 두었다.
+procedure	Please follow the safety procedures at all times.	항상 안전 절차를 따라 주세요.
+procedure	The procedure for requesting time off is simple.	휴가 신청 절차는 간단하다.
+negative	The product received negative reviews online.	그 제품은 온라인에서 부정적인 평가를 받았다.
+negative	Try not to have a negative attitude at work.	직장에서 부정적인 태도를 갖지 않도록 하세요.
+mandate	The law mandates that all workers wear helmets.	법은 모든 근로자가 안전모를 쓰도록 명령한다.
+mandate	The new manager was given a mandate to improve sales.	새 관리자는 매출을 개선하라는 지시를 받았다.
+effect	The new law will take effect on January 1.	새 법은 1월 1일부터 효력이 생긴다.
+effect	The changes had a positive effect on sales.	그 변화는 매출에 긍정적인 영향을 미쳤다.
+drastically	Prices have dropped drastically since last year.	작년 이후로 가격이 심하게 떨어졌다.
+drastically	The new system drastically reduced waiting times.	새 시스템은 대기 시간을 과감하게 줄였다.
+according to	According to the weather forecast, it will rain tomorrow.	일기 예보에 따르면 내일 비가 온다.
+according to	Everything went according to plan.	모든 것이 계획에 따라 진행되었다.
+enable	The new software enables us to work faster.	새 소프트웨어 덕분에 우리는 더 빨리 일할 수 있다.
+enable	Online banking enables customers to check their balance anytime.	온라인 뱅킹으로 고객은 언제든 잔액을 확인할 수 있다.
+standard	All products must meet strict safety standards.	모든 제품은 엄격한 안전 기준을 충족해야 한다.
+standard	The hotel has high standards of service.	그 호텔은 서비스 기준이 높다.
+constant	The machine requires constant attention.	그 기계는 지속적인 관리가 필요하다.
+constant	Keep the room at a constant temperature.	방을 일정한 온도로 계속 유지하세요.
+act	The city council acted quickly to fix the problem.	시 의회는 문제를 해결하려고 신속하게 행동했다.
+act	Helping the elderly was an act of kindness.	노인을 도운 것은 친절한 행위였다.
+compensation	Passengers received compensation for the delayed flight.	승객들은 항공편 지연에 대해 보상금을 받았다.
+compensation	Workers are demanding fair compensation for overtime.	근로자들은 초과 근무에 대한 정당한 보상을 요구하고 있다.
+ban	The city banned plastic bags last year.	시는 작년에 비닐봉지를 금지했다.
+ban	The government lifted the ban on imports.	정부는 수입 금지를 해제했다.
+obligation	Employers have a legal obligation to provide a safe workplace.	고용주는 안전한 일터를 제공할 법적 의무가 있다.
+obligation	You can try the service for free without obligation.	아무 의무 없이 그 서비스를 무료로 써 볼 수 있다.
+authorize	Only the manager is authorized to sign contracts.	관리자만 계약서에 서명할 권한이 있다.
+authorize	The board authorized the purchase of new equipment.	이사회는 새 장비 구매를 인가했다.
+prohibit	Employees are prohibited from using personal e-mail at work.	직원은 업무 중 개인 이메일 사용이 금지된다.
+prohibit	The law prohibits smoking in public buildings.	법은 공공건물에서 흡연을 금지한다.
+abolish	The company abolished its dress code last year.	그 회사는 작년에 복장 규정을 폐지했다.
+abolish	Many people want the government to abolish the tax.	많은 사람이 정부가 그 세금을 폐지하기를 원한다.
+enforce	Security guards enforce the no-smoking policy.	보안 요원들이 금연 규정을 시행한다.
+enforce	The police will strictly enforce the new speed limits.	경찰은 새 속도 제한을 엄격히 집행할 것이다.
+habit	Try to break the habit of checking your phone during meetings.	회의 중에 휴대폰을 확인하는 버릇을 고쳐 보세요.
+habit	Regular exercise is a healthy habit.	규칙적인 운동은 건강한 습관이다.
+legislation	The government plans to pass legislation to protect consumers.	정부는 소비자를 보호하는 법률을 통과시킬 계획이다.
+legislation	Under the new legislation, all cars must have seat belts.	새 법규에 따라 모든 차에는 안전벨트가 있어야 한다.
+restrict	The company restricts Internet use during work hours.	회사는 근무 시간 중 인터넷 사용을 제한한다.
+restrict	Parking is restricted to employees only.	주차는 직원에게만 한정된다.

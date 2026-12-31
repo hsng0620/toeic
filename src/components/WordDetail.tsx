@@ -1,4 +1,4 @@
-import { IMPORTANCE_LABEL, importanceStars, posList, type Word } from '../data/vocab';
+import { allExamples, IMPORTANCE_LABEL, importanceStars, posList, type Word } from '../data/vocab';
 import { prepCollocation, splitExample, type ExampleSegment } from '../lib/highlight';
 import { speak, speechSupported } from '../lib/speech';
 import { IconSpeaker } from './Icons';
@@ -17,10 +17,11 @@ const POS_FULL: Record<string, string> = {
   num: '수사',
 };
 
-export function Example({ word }: { word: Word }) {
+/** 예문: 표제어는 굵게, "표제어 + 전치사" 콜로케이션은 표시. text를 주지 않으면 기본 예문 */
+export function Example({ word, text = word.example }: { word: Word; text?: string }) {
   // 콜로케이션 조각들은 하나의 표시로 묶는다
   const groups: { colloc: boolean; segs: ExampleSegment[] }[] = [];
-  for (const seg of splitExample(word.example, word.word, word.collocations)) {
+  for (const seg of splitExample(text, word.word, word.collocations)) {
     const last = groups[groups.length - 1];
     if (last && last.colloc && seg.colloc) last.segs.push(seg);
     else groups.push({ colloc: seg.colloc, segs: [seg] });
@@ -48,8 +49,10 @@ function sortedCollocations(word: Word): { en: string; ko?: string }[] {
   return [...list.filter((c) => c.prep), ...list.filter((c) => !c.prep)];
 }
 
-/** 카드 뒷면: 뜻, 품사, 유의어, 콜로케이션, 예문 */
-export function WordDetail({ word }: { word: Word }) {
+/** 카드 뒷면: 뜻, 품사, 유의어, 콜로케이션, 예문. exampleIndex: 카드에 보여 준 예문 (맨 앞에 둔다) */
+export function WordDetail({ word, exampleIndex = 0 }: { word: Word; exampleIndex?: number }) {
+  const all = allExamples(word);
+  const examples = all[exampleIndex] ? [all[exampleIndex], ...all.filter((_, i) => i !== exampleIndex)] : all;
   return (
     <div className="detail">
       <p className="detail-meaning">
@@ -92,20 +95,24 @@ export function WordDetail({ word }: { word: Word }) {
           </ul>
         </section>
       )}
-      {word.example && (
+      {examples.length > 0 && (
         <section className="detail-row">
           <h4>예문</h4>
-          <div className="example-row">
-            <p className="example" lang="en">
-              <Example word={word} />
-            </p>
-            {speechSupported && (
-              <button className="speak-btn small" onClick={() => speak(word.example)} aria-label="예문 듣기">
-                <IconSpeaker />
-              </button>
-            )}
-          </div>
-          {word.exampleKo && <p className="example-ko">{word.exampleKo}</p>}
+          {examples.map((ex, i) => (
+            <div className={i > 0 ? 'example-item more' : 'example-item'} key={ex.en}>
+              <div className="example-row">
+                <p className="example" lang="en">
+                  <Example word={word} text={ex.en} />
+                </p>
+                {speechSupported && (
+                  <button className="speak-btn small" onClick={() => speak(ex.en)} aria-label="예문 듣기">
+                    <IconSpeaker />
+                  </button>
+                )}
+              </div>
+              {ex.ko && <p className="example-ko">{ex.ko}</p>}
+            </div>
+          ))}
         </section>
       )}
     </div>

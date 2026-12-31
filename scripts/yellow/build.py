@@ -19,6 +19,7 @@ MAIN = ROOT / 'public/data/toeic_vocab_chapters.json'
 OUT = ROOT / 'public/data/yellow_vocab_chapters.json'
 EXTRA = Path(__file__).parent / 'extra.tsv'
 POS = Path(__file__).parent / 'pos.tsv'
+EXAMPLES = Path(__file__).parent / 'examples.tsv'
 COLLOC = Path(__file__).parent / 'colloc.tsv'
 ID_BASE = 100000  # 기본 단어장과 겹치지 않는 단어 id
 
@@ -135,6 +136,19 @@ def load_pos():
     return out
 
 
+def load_examples():
+    """문장 제시 모드에서 돌아가며 보여 줄 추가 예문: 단어 → [{en, ko}]"""
+    out = {}
+    if EXAMPLES.exists():
+        for line in EXAMPLES.read_text(encoding='utf-8').splitlines():
+            if not line.strip() or line.startswith('#'):
+                continue
+            word, en, ko = (line.split('\t') + ['', ''])[:3]
+            if en.strip():
+                out.setdefault(word.strip().lower(), []).append({'en': en.strip(), 'ko': ko.strip()})
+    return out
+
+
 def load_colloc():
     out = {}
     if COLLOC.exists():
@@ -159,6 +173,7 @@ def main(xlsx):
     extra = load_extra()
     colloc = load_colloc()
     fixed_pos = load_pos()
+    more_examples = load_examples()
 
     words = []
     missing = []
@@ -211,6 +226,9 @@ def main(xlsx):
             w['ipa'] = ex['ipa']
         if not w.get('ipa'):
             w.pop('ipa', None)
+        more = more_examples.get(f'{word.lower()}@{chapter}') or more_examples.get(word.lower())
+        if more:
+            w['examples'] = [e for e in more if e['en'] != w['example']]
         if notes:
             w['note'] = ' · '.join(notes)
         words.append(w)

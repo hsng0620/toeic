@@ -12,6 +12,7 @@
   - 뜻은 엑셀에 정리한 뜻 그대로, 괄호 속 파생어·발음 메모는 상세 설명의 "메모"로 표시
   - 기본 단어장에 있는 단어는 발음기호·예문·해석·중요도를 가져오고, 없는 단어와 뜻이 다른 단어는 따로 작성한 예문 사용 (`scripts/yellow/extra.tsv`), 콜로케이션은 `scripts/yellow/colloc.tsv`
   - 엑셀을 고친 뒤 다시 만들기: `pip install openpyxl cmudict` 후 `python3 scripts/yellow/build.py <노랭이.xlsx>`
+  - **문장으로 제시** (설정에서 단어장별로 켜고 끔, 노랭이는 기본으로 켜짐): Day 회독에서 단어를 예문 속에서 보여 주고, 예문이 여러 개면 볼 때마다 돌아가며 바뀜. 테스트와 자주 틀리는 단어는 단어만. 추가 예문은 `scripts/yellow/examples.tsv` (지금은 Day 1–2)
   - 품사는 노랭이 뜻에 맞춰 `scripts/yellow/pos.tsv`에서 지정 (뜻에 명사·동사가 같이 있으면 "명·동"처럼 함께 표시)
 - **품사 점검**: `scripts/pos/audit.py`로 품사 표시 · 뜻 · 예문 속 쓰임이 어긋난 단어를 찾음 (Kiwi 형태소 분석 + spaCy)
 - 서버 없는 정적 사이트 (Vite + React + TypeScript)

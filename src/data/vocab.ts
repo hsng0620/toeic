@@ -3,6 +3,11 @@ import { APP } from '../app/config';
 
 export type Pos = 'n' | 'v' | 'adj' | 'adv' | 'phr' | 'prep' | 'conj' | 'pron' | 'aux' | 'int' | 'num';
 
+export interface ExampleSentence {
+  en: string;
+  ko?: string;
+}
+
 export interface Word {
   id: number;
   word: string;
@@ -21,6 +26,8 @@ export interface Word {
   imp?: number;
   /** 메모 (파생어, 발음 메모 등) */
   note?: string;
+  /** 문장 제시 모드에서 돌아가며 보여 줄 추가 예문 (example 다음 순서) */
+  examples?: ExampleSentence[];
   source: string;
   level: number;
   chapter: number;
@@ -76,6 +83,20 @@ export const POS_LABEL: Record<string, string> = {
   int: '감',
   num: '수',
 };
+
+/** 단어의 예문 전체: 기본 예문 + 추가 예문 */
+export function allExamples(w: Word): ExampleSentence[] {
+  const list: ExampleSentence[] = w.example ? [{ en: w.example, ko: w.exampleKo }] : [];
+  return [...list, ...(w.examples ?? []).filter((e) => e.en)];
+}
+
+/** 몇 번째로 보는지(seen)에 따라 돌아가며 고른 예문. 예문이 없으면 undefined */
+export function rotatingExample(w: Word, seen: number): { example: ExampleSentence; index: number } | undefined {
+  const list = allExamples(w);
+  if (!list.length) return undefined;
+  const index = ((Math.floor(seen) % list.length) + list.length) % list.length;
+  return { example: list[index], index };
+}
 
 /** 품사가 여러 개면 쉼표로 이어 저장한다 ('n,v' → 명·동) */
 export const posList = (pos: string) => pos.split(',').map((p) => p.trim()).filter(Boolean);

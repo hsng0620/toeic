@@ -14,6 +14,7 @@ import {
 import type { Vocab } from '../data/vocab';
 import {
   bumpWord,
+  bumpSeen,
   logAnswer,
   logCompletion,
   chapterDeck,
@@ -62,10 +63,14 @@ export function recordAnswer(deck: string, ans: Answer): Session | null {
   const next = answer(s, ans);
   setProgress((p) =>
     logAnswer(
-      bumpWord(
-        updateDeck(p, deck, (d) => ({ ...d, session: next, lastStudiedAt: Date.now() })),
+      bumpSeen(
+        bumpWord(
+          updateDeck(p, deck, (d) => ({ ...d, session: next, lastStudiedAt: Date.now() })),
+          wordId,
+          ans === 'unknown' ? 1 : 0,
+        ),
         wordId,
-        ans === 'unknown' ? 1 : 0,
+        1,
       ),
       next.activeMs - s.activeMs,
     ),
@@ -85,6 +90,7 @@ export function undoAnswer(deck: string): Session | null {
       -1,
     );
     if (r.undone.answer === 'unknown') q = bumpWord(q, r.undone.wordId, -1);
+    q = bumpSeen(q, r.undone.wordId, -1);
     return q;
   });
   return r.session;

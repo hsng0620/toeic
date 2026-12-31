@@ -1579,3 +1579,87 @@ p {
   width: 18px;
   height: 18px;
 }
+
+/* ---------- 문장 제시 ---------- */
+.card-sentence {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  word-break: break-word;
+  max-width: 34ch;
+}
+
+.card-sentence strong {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.card-open .card-sentence {
+  font-size: 19px;
+}
+
+.sentence-word {
+  margin-top: 2px;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.sentence-word b {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.sentence-ipa {
+  font-size: 15px;
+}
+
+.speak-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.speak-pill {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.speak-pill svg {
+  width: 18px;
+  height: 18px;
+}
+
+.speak-pill:active {
+  transform: scale(0.95);
+}
+
+.quick-ko {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+  animation: fade-up 0.18s ease both;
+}
+
+.example-item + .example-item {
+  margin-top: 12px;
+}
+
+.example-item.more .example {
+  font-size: 15px;
+}
+
+.example-item.more .example-ko {
+  font-size: 14px;
+}

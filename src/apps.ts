@@ -42,7 +42,7 @@ export interface AppDef {
   books: BookInfo[];
   guide?: StudyGuide;
   /** 처음 설치했을 때의 설정 (설정 화면에서 바꿀 수 있음) */
-  settings?: { autoSpeak?: boolean; knownRevealMs?: number };
+  settings?: { autoSpeak?: boolean; knownRevealMs?: number; sentenceBooks?: string[] };
 }
 
 export const APPS: Record<AppId, AppDef> = {
@@ -58,6 +58,8 @@ export const APPS: Record<AppId, AppDef> = {
       { id: 'main', name: '기본 단어장', tag: '', file: 'toeic_vocab_chapters.json', prefix: '' },
       { id: 'yb', name: '노랭이', tag: '노랭이', file: 'yellow_vocab_chapters.json', prefix: 'yb:' },
     ],
+    // 노랭이는 단어를 예문 속에서 보여 준다 (설정에서 끌 수 있음)
+    settings: { sentenceBooks: ['yb'] },
   },
   voca: {
     id: 'voca',
